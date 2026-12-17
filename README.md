@@ -2,7 +2,7 @@
 
 `Commit kopimu, push idemu.`
 
-Sistem kafe gitcafe: halaman publik, kasir (POS), antrian barista, absensi, dan panel admin. Konteks produk ada di [`docs/images/product.md`](docs/images/product.md), rencana kerja di [`task.md`](task.md).
+Sistem kafe gitcafe: halaman publik, kasir (POS), antrian barista, absensi, dan panel admin. Konteks produk ada di [`docs/images/product.md`](docs/images/product.md).
 
 Dibangun dengan Laravel 12, Blade, Tailwind, dan MySQL. Fork dari aplikasi kafe Laravel lain (warkovel).
 
@@ -74,4 +74,4 @@ Tes memakai SQLite in-memory, jadi tidak menyentuh database MySQL.
 ## Belum ada
 
 - Lupa password, payment gateway.
-- Lokasi pasti, akun media sosial, dan logo final (lihat `task.md` bagian 0).
+- Lokasi pasti, akun media sosial, dan logo final.
