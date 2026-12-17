@@ -72,7 +72,7 @@
                         <div class="ml-4">
                             <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Rata-rata Gaji</h3>
                             <p class="text-2xl font-bold text-green-600 dark:text-green-400">
-                                {{ $gajis->count() > 0 ? 'Rp ' . number_format($gajis->avg('gaji_pokok'), 0, ',', '.') : 'Rp 0' }}
+                                {{ $gajis->count() > 0 ? rupiah($gajis->avg('gaji_pokok')) : rupiah(0) }}
                             </p>
                         </div>
                     </div>
@@ -88,7 +88,7 @@
                         <div class="ml-4">
                             <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Gaji Tertinggi</h3>
                             <p class="text-2xl font-bold text-yellow-600 dark:text-yellow-400">
-                                {{ $gajis->count() > 0 ? 'Rp ' . number_format($gajis->max('gaji_pokok'), 0, ',', '.') : 'Rp 0' }}
+                                {{ $gajis->count() > 0 ? rupiah($gajis->max('gaji_pokok')) : rupiah(0) }}
                             </p>
                         </div>
                     </div>
@@ -188,7 +188,7 @@
                                         </div>
                                     </td>
                                     <td class="px-6 py-4 text-gray-900 dark:text-gray-100">
-                                        Rp {{ number_format($gaji->gaji_pokok, 0, ',', '.') }}
+                                        {{ rupiah($gaji->gaji_pokok) }}
                                     </td>
                                     <td class="px-6 py-4">
                                         @if($gaji->is_active)

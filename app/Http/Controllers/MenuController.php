@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Menu;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class MenuController extends Controller
 {
@@ -23,6 +25,7 @@ class MenuController extends Controller
         if ($search) {
             $query->where(function($q) use ($search) {
                 $q->where('nama', 'like', '%' . $search . '%')
+                  ->orWhere('nama_asli', 'like', '%' . $search . '%')
                   ->orWhere('resep', 'like', '%' . $search . '%');
             });
         }
@@ -37,8 +40,8 @@ class MenuController extends Controller
         // Get statistics
         $totalMenus = Menu::count();
         $countByKategori = [
-            'minuman' => Menu::where('kategori', 'minuman')->count(),
-            'makanan' => Menu::where('kategori', 'makanan')->count(),
+            'minuman' => Menu::whereIn('kategori', Menu::KATEGORI_MINUMAN)->count(),
+            'makanan' => Menu::whereIn('kategori', ['kue', 'gorengan'])->count(),
         ];
 
         return view('menu.index', compact('menus', 'totalMenus', 'countByKategori'));
@@ -57,12 +60,12 @@ class MenuController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'nama' => 'required|string|max:255',
-            'resep' => 'required|string',
-            'harga' => 'required|numeric|min:0',
-            'kategori' => 'required|in:minuman,makanan',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
+        $request->validate($this->rules() + [
+            'nama' => ['required', 'string', 'max:255', function ($attr, $value, $fail) {
+                if (Menu::where('slug', Str::slug($value))->exists()) {
+                    $fail('Menu dengan nama ini sudah ada.');
+                }
+            }],
         ]);
 
         $data = $request->all();
@@ -101,13 +104,7 @@ class MenuController extends Controller
      */
     public function update(Request $request, Menu $menu)
     {
-        $request->validate([
-            'nama' => 'required|string|max:255',
-            'resep' => 'required|string',
-            'harga' => 'required|numeric|min:0',
-            'kategori' => 'required|in:minuman,makanan',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
-        ]);
+        $request->validate($this->rules() + ['nama' => 'required|string|max:255']);
 
         $data = $request->all();
 
@@ -142,5 +139,17 @@ class MenuController extends Controller
         $menu->delete();
 
         return redirect()->route('menu.index')->with('success', 'Menu berhasil dihapus!');
+    }
+
+    private function rules(): array
+    {
+        return [
+            'nama_asli' => 'required|string|max:255',
+            'deskripsi' => 'nullable|string|max:500',
+            'resep' => 'nullable|string',
+            'harga' => 'required|integer|min:0',
+            'kategori' => ['required', Rule::in(array_keys(Menu::KATEGORI))],
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ];
     }
 }

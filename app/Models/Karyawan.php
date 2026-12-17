@@ -67,7 +67,7 @@ class Karyawan extends Model
     // Accessor untuk format gaji
     public function getFormattedGajiAttribute()
     {
-        return 'Rp ' . number_format($this->gaji, 0, ',', '.');
+        return rupiah($this->gaji);
     }
 
     /**
@@ -99,7 +99,7 @@ class Karyawan extends Model
      */
     public function getFormattedGajiFromPosisiAttribute()
     {
-        return 'Rp ' . number_format($this->gaji_from_posisi, 0, ',', '.');
+        return rupiah($this->gaji_from_posisi);
     }
 
     // Scope untuk filter berdasarkan posisi

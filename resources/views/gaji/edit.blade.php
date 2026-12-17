@@ -38,7 +38,7 @@
                         </div>
                         <div class="flex justify-between">
                             <span class="text-gray-600 dark:text-gray-400">Gaji Pokok:</span>
-                            <span class="font-medium text-gray-900 dark:text-gray-100">Rp {{ number_format($gaji->gaji_pokok, 0, ',', '.') }}</span>
+                            <span class="font-medium text-gray-900 dark:text-gray-100">{{ rupiah($gaji->gaji_pokok) }}</span>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-gray-600 dark:text-gray-400">Status:</span>
@@ -49,7 +49,7 @@
                         <div class="pt-4 border-t border-gray-200 dark:border-gray-600">
                             <div class="flex justify-between text-lg font-semibold">
                                 <span>Total Gaji:</span>
-                                <span class="text-blue-600 dark:text-blue-400">Rp {{ number_format($gaji->total_gaji, 0, ',', '.') }}</span>
+                                <span class="text-blue-600 dark:text-blue-400">{{ rupiah($gaji->total_gaji) }}</span>
                             </div>
                         </div>
                     </div>
@@ -121,12 +121,12 @@
                                 <div class="space-y-2 text-sm">
                                     <div class="flex justify-between">
                                         <span>Gaji Pokok:</span>
-                                        <span id="preview-gaji-pokok" class="font-medium">Rp {{ number_format($gaji->gaji_pokok, 0, ',', '.') }}</span>
+                                        <span id="preview-gaji-pokok" class="font-medium">{{ rupiah($gaji->gaji_pokok) }}</span>
                                     </div>
                                     <div class="pt-2 border-t border-gray-300 dark:border-gray-600">
                                         <div class="flex justify-between text-sm font-semibold">
                                             <span>Total Gaji:</span>
-                                            <span id="preview-total" class="text-blue-600 dark:text-blue-400">Rp {{ number_format($gaji->total_gaji, 0, ',', '.') }}</span>
+                                            <span id="preview-total" class="text-blue-600 dark:text-blue-400">{{ rupiah($gaji->total_gaji) }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -175,7 +175,7 @@
             const previewTotal = document.getElementById('preview-total');
 
             function formatRupiah(angka) {
-                return 'Rp ' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                return 'Rp' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
             }
 
             function updatePreview() {

@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Seed roles first (skip if already exist)
-        // $this->call(RoleSeeder::class);
+        $this->call([RoleSeeder::class, MenuSeeder::class]);
 
         // Create admin user
         $admin = User::factory()->create([

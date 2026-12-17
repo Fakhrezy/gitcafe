@@ -98,7 +98,7 @@
                                                 </p>
                                             @endif
                                             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                                                {{ $order->created_at->format('H:i') }} • Total: Rp {{ number_format($order->total_transaksi, 0, ',', '.') }}
+                                                {{ $order->created_at->format('H:i') }} • Total: {{ rupiah($order->total_transaksi) }}
                                             </p>
                                             <p class="mt-1 text-xs text-gray-500 dark:text-gray-500">
                                                 {{ count($order->pesanan) }} item pesanan
@@ -154,7 +154,7 @@
                                                 </p>
                                             @endif
                                             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                                                {{ $order->created_at->format('H:i') }} • Total: Rp {{ number_format($order->total_transaksi, 0, ',', '.') }}
+                                                {{ $order->created_at->format('H:i') }} • Total: {{ rupiah($order->total_transaksi) }}
                                             </p>
                                             <p class="mt-1 text-xs text-gray-500 dark:text-gray-500">
                                                 {{ count($order->pesanan) }} item pesanan
@@ -451,14 +451,14 @@
                                         <p class="font-medium text-gray-900 dark:text-white">${item.nama}</p>
                                         <p class="text-sm text-gray-600 dark:text-gray-400">Qty: ${item.quantity}</p>
                                     </div>
-                                    <p class="font-medium text-gray-900 dark:text-white">Rp ${parseInt(item.harga).toLocaleString('id-ID')}</p>
+                                    <p class="font-medium text-gray-900 dark:text-white">Rp${parseInt(item.harga).toLocaleString('id-ID')}</p>
                                 </div>
                             `).join('')}
                         </div>
                         <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
                             <div class="flex items-center justify-between">
                                 <span class="font-medium text-gray-900 dark:text-white">Total:</span>
-                                <span class="text-lg font-bold text-gray-900 dark:text-white">Rp ${parseInt(order.total_harga).toLocaleString('id-ID')}</span>
+                                <span class="text-lg font-bold text-gray-900 dark:text-white">Rp${parseInt(order.total_harga).toLocaleString('id-ID')}</span>
                             </div>
                         </div>
                     `;

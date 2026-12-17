@@ -94,7 +94,7 @@
                                             <option value="">-- Pilih Menu --</option>
                                             @foreach($menus as $menu)
                                                 <option value="{{ $menu->id }}" data-price="{{ $menu->harga }}">
-                                                    {{ $menu->nama }} - {{ $menu->formatted_harga }}
+                                                    {{ $menu->nama_lengkap }} - {{ $menu->formatted_harga }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -202,7 +202,7 @@ function transaksiForm() {
         },
 
         formatCurrency(amount) {
-            return 'Rp ' + new Intl.NumberFormat('id-ID').format(amount || 0);
+            return 'Rp' + new Intl.NumberFormat('id-ID').format(amount || 0);
         }
     }
 }

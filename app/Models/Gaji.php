@@ -43,7 +43,7 @@ class Gaji extends Model
      */
     public function getFormattedGajiPokokAttribute()
     {
-        return 'Rp ' . number_format($this->gaji_pokok, 0, ',', '.');
+        return rupiah($this->gaji_pokok);
     }
 
     /**
@@ -51,7 +51,7 @@ class Gaji extends Model
      */
     public function getFormattedTotalGajiAttribute()
     {
-        return 'Rp ' . number_format($this->total_gaji, 0, ',', '.');
+        return rupiah($this->total_gaji);
     }
 
     /**

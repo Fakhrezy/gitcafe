@@ -55,7 +55,7 @@
                                         <div class="ml-4">
                                             <h4 class="text-sm font-medium text-gray-800 dark:text-gray-100">Gaji Pokok</h4>
                                             <p class="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                                                Rp {{ number_format($gaji->gaji_pokok, 0, ',', '.') }}
+                                                {{ rupiah($gaji->gaji_pokok) }}
                                             </p>
                                         </div>
                                     </div>
@@ -72,7 +72,7 @@
                                         <div class="ml-4">
                                             <h4 class="text-sm font-medium text-gray-800 dark:text-gray-100">Total Gaji</h4>
                                             <p class="text-2xl font-bold text-green-600 dark:text-green-400">
-                                                Rp {{ number_format($gaji->total_gaji, 0, ',', '.') }}
+                                                {{ rupiah($gaji->total_gaji) }}
                                             </p>
                                         </div>
                                     </div>
@@ -217,7 +217,7 @@
                                     <div class="flex justify-between">
                                         <span class="text-sm text-gray-600 dark:text-gray-400">Total Pengeluaran Gaji:</span>
                                         <span class="text-sm font-medium text-blue-600 dark:text-blue-400">
-                                            Rp {{ number_format($gaji->total_gaji * $gaji->karyawans->where('status', 'aktif')->count(), 0, ',', '.') }}
+                                            {{ rupiah($gaji->total_gaji * $gaji->karyawans->where('status', 'aktif')->count()) }}
                                         </span>
                                     </div>
                                 </div>

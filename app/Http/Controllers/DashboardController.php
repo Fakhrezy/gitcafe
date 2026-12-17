@@ -64,7 +64,7 @@ class DashboardController extends Controller
             $menu = Menu::find($menuId);
             if ($menu) {
                 $topMenus->push([
-                    'nama_menu' => $menu->nama, // Field yang benar adalah 'nama'
+                    'nama_menu' => $menu->nama_lengkap, // Field yang benar adalah 'nama'
                     'total_terjual' => $menuCounts[$menuId]
                 ]);
             }

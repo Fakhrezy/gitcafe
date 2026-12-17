@@ -6,36 +6,15 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ config('app.name', 'Laravel') }} - Admin Dashboard</title>
-
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        @include('partials.head-brand')
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         <!-- Chart.js -->
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-        <!-- Alpine.js -->
-        <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
     </head>
     <body class="font-sans antialiased">
-        <script>
-            // Auto detect and apply system theme
-            (function() {
-                function updateTheme() {
-                    const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    document.documentElement.classList.toggle('dark', isDark);
-                }
-
-                // Apply theme immediately
-                updateTheme();
-
-                // Listen for system theme changes
-                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateTheme);
-            })();
-        </script>
         <div class="flex min-h-screen bg-gray-100 dark:bg-gray-900" x-data="{ sidebarOpen: false, sidebarMinimized: false }">
             <!-- Sidebar -->
             <div class="fixed inset-y-0 left-0 z-50 transition-all duration-300 ease-in-out transform bg-white shadow-lg dark:bg-gray-800 lg:relative lg:flex lg:flex-col"
@@ -46,23 +25,19 @@
                      '-translate-x-full': !sidebarOpen && window.innerWidth < 1024
                  }">
                 <!-- Sidebar Header -->
-                <div class="flex items-center flex-shrink-0 h-16 px-4 text-white bg-blue-600"
+                <div class="flex items-center flex-shrink-0 h-16 px-4 border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800"
                      :class="{'justify-center': sidebarMinimized, 'justify-between': !sidebarMinimized}">
                     <div class="flex items-center">
-                        <!-- Coffee Cup Icon -->
-                        <svg class="flex-shrink-0 w-8 h-8 mr-3 text-white"
-                             :class="{'mr-0': sidebarMinimized, 'mr-3': !sidebarMinimized}"
-                             fill="currentColor" viewBox="0 0 24 24">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M16.5 11.3308C16.5 13.1552 14.7029 15 12 15C9.29713 15 7.5 13.1552 7.5 11.3308V7.5H16.5V11.3308ZM17.9502 12C17.7751 13.1667 17.1485 14.2115 16.2263 15H18V16.5L12 16.5L6 16.5V15H7.77371C6.67832 14.0635 6 12.7654 6 11.3308V6H18C19.6569 6 21 7.34315 21 9C21 10.6569 19.6569 12 18 12H17.9502ZM18 7.5V10.5C18.8284 10.5 19.5 9.82843 19.5 9C19.5 8.17157 18.8284 7.5 18 7.5ZM7.5 18.75L7.5 17.25L16.5 17.25V18.75L7.5 18.75Z"/>
-                        </svg>
-                        <h2 class="text-xl font-bold transition-all duration-300"
-                            :class="{'opacity-0 w-0': sidebarMinimized, 'opacity-100': !sidebarMinimized}"
-                            x-show="!sidebarMinimized">Laravel Cafe</h2>
+                        <x-application-logo class="flex-shrink-0 w-9 h-9 mr-2"
+                             x-bind:class="{'mr-0': sidebarMinimized, 'mr-2': !sidebarMinimized}" />
+                        <x-wordmark class="text-xl transition-all duration-300"
+                            x-bind:class="{'opacity-0 w-0': sidebarMinimized, 'opacity-100': !sidebarMinimized}"
+                            x-show="!sidebarMinimized" />
                     </div>
 
                     <!-- Minimize/Expand Button for Desktop -->
                     <button @click="sidebarMinimized = !sidebarMinimized"
-                            class="hidden lg:block p-1.5 rounded-md hover:bg-blue-700 transition-colors"
+                            class="hidden lg:block p-1.5 rounded-md text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 transition-colors"
                             :title="sidebarMinimized ? 'Expand Sidebar' : 'Minimize Sidebar'">
                         <svg class="w-5 h-5 transition-transform duration-300"
                              :class="{'rotate-180': sidebarMinimized}"
@@ -197,6 +172,18 @@
                               x-show="!sidebarMinimized">Kelola Transaksi</span>
                     </a>
 
+                    <x-admin-nav-link route="promo.index" match="promo.*" label="Promo">
+                        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m15 9-6 6"/><path d="M9 9h.01"/><path d="M15 15h.01"/>
+                    </x-admin-nav-link>
+
+                    <x-admin-nav-link route="acara.index" match="acara.*" label="Acara">
+                        <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>
+                    </x-admin-nav-link>
+
+                    <x-admin-nav-link route="laporan.index" match="laporan.*" label="Laporan">
+                        <path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/>
+                    </x-admin-nav-link>
+
                     <!-- Menu Section Header -->
                     <div class="mt-8" x-show="!sidebarMinimized">
                         <h3 class="px-3 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
@@ -256,6 +243,7 @@
 
                         <!-- User info -->
                         <div class="flex items-center ml-4 md:ml-6">
+                            <x-theme-toggle class="mr-3" />
                             <!-- User info -->
                             <div class="text-sm text-gray-700 dark:text-gray-300">
                                 <span class="font-medium">{{ Auth::user()->name }}</span>

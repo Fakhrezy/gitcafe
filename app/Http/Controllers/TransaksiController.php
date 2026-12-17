@@ -71,7 +71,7 @@ class TransaksiController extends Controller
 
             $pesananData[] = [
                 'menu_id' => $menu->id,
-                'nama_menu' => $menu->nama,
+                'nama_menu' => $menu->nama_lengkap,
                 'harga' => $menu->harga,
                 'jumlah' => $item['jumlah'],
                 'subtotal' => $subtotal,
@@ -131,7 +131,7 @@ class TransaksiController extends Controller
 
             $pesananData[] = [
                 'menu_id' => $menu->id,
-                'nama_menu' => $menu->nama,
+                'nama_menu' => $menu->nama_lengkap,
                 'harga' => $menu->harga,
                 'jumlah' => $item['jumlah'],
                 'subtotal' => $subtotal,

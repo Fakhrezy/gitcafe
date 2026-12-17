@@ -33,7 +33,7 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <p class="text-lg font-semibold text-gray-900 dark:text-gray-100">Rp {{ number_format($totalPendapatanHari, 0, ',', '.') }}</p>
+                                    <p class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ rupiah($totalPendapatanHari) }}</p>
                                     <p class="text-sm text-gray-500 dark:text-gray-400">Pendapatan Hari Ini</p>
                                 </div>
                             </div>
@@ -59,69 +59,37 @@
 
                         <!-- Category Tabs -->
                         <div class="mb-4 border-b border-gray-200 dark:border-gray-700">
-                            <nav class="flex -mb-px space-x-8">
-                                <button onclick="showCategory('makanan')" id="tab-makanan" class="px-1 py-2 text-sm font-medium border-b-2 category-tab active-tab">
-                                    Makanan ({{ $menuMakanan->count() }})
+                            <nav class="flex flex-wrap -mb-px gap-x-6">
+                                @foreach($menuPerKategori as $kategori => $menus)
+                                <button onclick="showCategory('{{ $kategori }}')" id="tab-{{ $kategori }}" class="px-1 py-2 text-sm font-medium border-b-2 category-tab {{ $loop->first ? 'active-tab' : '' }}">
+                                    {{ \App\Models\Menu::KATEGORI[$kategori] ?? $kategori }} ({{ $menus->count() }})
                                 </button>
-                                <button onclick="showCategory('minuman')" id="tab-minuman" class="px-1 py-2 text-sm font-medium border-b-2 category-tab">
-                                    Minuman ({{ $menuMinuman->count() }})
-                                </button>
+                                @endforeach
                             </nav>
                         </div>
 
-                        <!-- Makanan Menu -->
-                        <div id="category-makanan" class="category-content">
+                        @foreach($menuPerKategori as $kategori => $menus)
+                        <div id="category-{{ $kategori }}" class="category-content {{ $loop->first ? '' : 'hidden' }}">
                             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                                @foreach($menuMakanan as $menu)
-                                <div class="p-4 transition-shadow duration-200 rounded-lg bg-gray-50 dark:bg-gray-700 hover:shadow-md">
+                                @foreach($menus as $menu)
+                                <div class="flex flex-col p-4 transition-shadow duration-200 rounded-card bg-gray-50 dark:bg-gray-700 hover:shadow-md">
                                     @if($menu->gambar)
                                     <div class="w-full h-32 mb-3 overflow-hidden bg-gray-200 rounded-lg dark:bg-gray-600">
-                                        <img src="{{ asset('storage/' . $menu->gambar) }}" alt="{{ $menu->nama }}" class="object-cover w-full h-full">
-                                    </div>
-                                    @else
-                                    <div class="flex items-center justify-center w-full h-32 mb-3 bg-gray-200 rounded-lg dark:bg-gray-600">
-                                        <svg class="w-12 h-12 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                                        </svg>
+                                        <img src="{{ asset('storage/' . $menu->gambar) }}" alt="{{ $menu->nama_lengkap }}" class="object-cover w-full h-full">
                                     </div>
                                     @endif
-                                    <h4 class="mb-1 font-semibold text-gray-900 dark:text-gray-100">{{ $menu->nama }}</h4>
-                                    <p class="mb-3 text-lg font-bold text-green-600 dark:text-green-400">Rp {{ number_format($menu->harga, 0, ',', '.') }}</p>
-                                    <button onclick="addToCart({{ $menu->id }}, '{{ $menu->nama }}', {{ $menu->harga }})"
-                                            class="w-full px-4 py-2 text-sm font-medium text-white transition-colors duration-200 bg-blue-600 rounded-lg dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-600">
+                                    <h4 class="font-semibold text-gray-900 dark:text-gray-100">{{ $menu->nama }}</h4>
+                                    <p class="mb-2 text-sm text-gray-600 dark:text-gray-300">{{ $menu->nama_asli }}</p>
+                                    <p class="mt-auto mb-3 font-mono text-lg font-semibold text-gc-accent">{{ rupiah($menu->harga) }}</p>
+                                    <button onclick="addToCart({{ $menu->id }}, @js($menu->nama_lengkap), {{ $menu->harga }})"
+                                            class="w-full px-4 py-2 text-sm font-medium text-white transition-colors duration-200 bg-blue-600 rounded-lg hover:bg-blue-700">
                                         Tambah ke Keranjang
                                     </button>
                                 </div>
                                 @endforeach
                             </div>
                         </div>
-
-                        <!-- Minuman Menu -->
-                        <div id="category-minuman" class="hidden category-content">
-                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                                @foreach($menuMinuman as $menu)
-                                <div class="p-4 transition-shadow duration-200 rounded-lg bg-gray-50 dark:bg-gray-700 hover:shadow-md">
-                                    @if($menu->gambar)
-                                    <div class="w-full h-32 mb-3 overflow-hidden bg-gray-200 rounded-lg dark:bg-gray-600">
-                                        <img src="{{ asset('storage/' . $menu->gambar) }}" alt="{{ $menu->nama }}" class="object-cover w-full h-full">
-                                    </div>
-                                    @else
-                                    <div class="flex items-center justify-center w-full h-32 mb-3 bg-gray-200 rounded-lg dark:bg-gray-600">
-                                        <svg class="w-12 h-12 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                                        </svg>
-                                    </div>
-                                    @endif
-                                    <h4 class="mb-1 font-semibold text-gray-900 dark:text-gray-100">{{ $menu->nama }}</h4>
-                                    <p class="mb-3 text-lg font-bold text-green-600 dark:text-green-400">Rp {{ number_format($menu->harga, 0, ',', '.') }}</p>
-                                    <button onclick="addToCart({{ $menu->id }}, '{{ $menu->nama }}', {{ $menu->harga }})"
-                                            class="w-full px-4 py-2 text-sm font-medium text-white transition-colors duration-200 bg-blue-600 rounded-lg dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-600">
-                                        Tambah ke Keranjang
-                                    </button>
-                                </div>
-                                @endforeach
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
 
@@ -142,28 +110,54 @@
                             </div>
                         </div>
 
-                        <!-- Customer Name Input -->
-                        <div class="mb-4">
-                            <label for="customer-name" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
-                                Nama Pelanggan (Opsional)
-                            </label>
-                            <div class="relative">
-                                <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                                    <svg class="w-5 h-5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                                    </svg>
-                                </div>
-                                <input type="text" id="customer-name" placeholder="Masukkan nama pelanggan..."
-                                       class="w-full py-2 pl-10 pr-3 text-sm text-gray-900 placeholder-gray-500 bg-white border border-gray-300 rounded-lg dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:focus:ring-blue-600 dark:focus:border-blue-600">
-                            </div>
+                        @if($promo)
+                        <p class="px-3 py-2 mb-4 text-sm rounded-lg bg-blue-50 text-blue-900 dark:bg-blue-900/40 dark:text-blue-100">
+                            Promo <strong>{{ $promo->nama }}</strong> aktif: diskon {{ $promo->persen }}% dan photobooth gratis untuk tiap paket Deploy.
+                        </p>
+                        @endif
 
+                        <!-- Pelanggan: no. HP untuk stempel commit history -->
+                        <div class="mb-3">
+                            <label for="customer-phone" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">No. HP pelanggan <span class="font-normal text-gray-500 dark:text-gray-400">(opsional, untuk stempel)</span></label>
+                            <div class="flex gap-2">
+                                <input type="tel" id="customer-phone" inputmode="tel" autocomplete="off" placeholder="081234567890"
+                                       class="flex-1 min-w-0 px-3 py-2 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <button type="button" onclick="cekPelanggan()" class="px-3 py-2 text-sm font-medium text-gray-900 bg-gray-100 rounded-lg dark:bg-gray-700 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">Cek</button>
+                            </div>
+                            <div id="stempel-info" class="hidden p-3 mt-2 font-mono text-xs leading-5 rounded-lg bg-gray-50 dark:bg-gray-900/60" aria-live="polite"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="customer-name" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Nama pelanggan <span class="font-normal text-gray-500 dark:text-gray-400">(opsional)</span></label>
+                            <input type="text" id="customer-name" placeholder="Nama di struk dan antrian"
+                                   class="w-full px-3 py-2 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <div class="mb-4 space-y-2 text-sm text-gray-800 dark:text-gray-200">
+                            <label class="flex items-center gap-2">
+                                <input type="checkbox" id="opt-mahasiswa" onchange="refreshTotal()" class="text-blue-600 border-gray-300 rounded dark:border-gray-600 dark:bg-gray-700 focus:ring-blue-500">
+                                Diskon mahasiswa 10% (KTM sudah dicek)
+                            </label>
+                            <label class="flex items-center gap-2" id="opt-tukar-label">
+                                <input type="checkbox" id="opt-tukar" onchange="refreshTotal()" disabled class="text-blue-600 border-gray-300 rounded dark:border-gray-600 dark:bg-gray-700 focus:ring-blue-500 disabled:opacity-40">
+                                Tukar 9 stempel: 1 minuman gratis
+                            </label>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Diskon tidak ditumpuk: yang terbesar yang dipakai.</p>
                         </div>
 
                         <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="text-lg font-semibold text-gray-900 dark:text-gray-100">Total:</span>
-                                <span id="cart-total" class="text-xl font-bold text-green-600 dark:text-green-400">Rp 0</span>
-                            </div>
+                            <dl class="mb-4 space-y-1 text-sm">
+                                <div class="flex justify-between text-gray-600 dark:text-gray-300"><dt>Subtotal</dt><dd id="cart-subtotal" class="font-mono">Rp0</dd></div>
+                                <div id="row-diskon" class="hidden">
+                                    <div class="flex justify-between text-green-700 dark:text-green-400"><dt>Potongan</dt><dd id="cart-diskon" class="font-mono">-Rp0</dd></div>
+                                    <p id="cart-diskon-jenis" class="text-xs text-gray-500 dark:text-gray-400"></p>
+                                </div>
+                                <div class="flex items-center justify-between pt-1">
+                                    <dt class="text-lg font-semibold text-gray-900 dark:text-gray-100">Total</dt>
+                                    <dd id="cart-total" class="font-mono text-xl font-bold text-gc-accent">Rp0</dd>
+                                </div>
+                            </dl>
+                            <p id="cart-error" class="hidden mb-3 text-sm text-red-600 dark:text-red-400" role="alert"></p>
                             <div class="space-y-2">
                                 <button id="checkout-btn" onclick="checkout()" disabled
                                         class="w-full px-4 py-3 font-medium text-white transition-colors duration-200 bg-green-600 rounded-lg dark:bg-green-700 disabled:bg-gray-300 dark:disabled:bg-gray-600 disabled:cursor-not-allowed hover:bg-green-700 dark:hover:bg-green-600">
@@ -279,7 +273,7 @@
             return baseConfig;
         }
 
-        let cart = {};
+        let cart = @json((object) session('cart', []));
 
         // Initialize cart from server session
         function initializeCart() {
@@ -501,7 +495,7 @@
                 const total = Object.values(cart).reduce((sum, item) => sum + (item.subtotal || 0), 0);
 
                 cartCount.textContent = itemCount;
-                cartTotal.textContent = 'Rp ' + total.toLocaleString('id-ID');
+                cartTotal.textContent = 'Rp' + total.toLocaleString('id-ID');
 
                 if (itemCount === 0) {
                     if (emptyCart) emptyCart.style.display = 'block';
@@ -518,7 +512,7 @@
                         <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-700">
                             <div class="flex-1">
                                 <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">${item.nama || 'Unknown Item'}</h4>
-                                <p class="text-sm text-gray-500 dark:text-gray-400">Rp ${(item.harga || 0).toLocaleString('id-ID')}</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Rp${(item.harga || 0).toLocaleString('id-ID')}</p>
                             </div>
                             <div class="flex items-center space-x-2">
                                 <button onclick="updateQuantity(${item.id}, ${(item.jumlah || 1) - 1})"
@@ -652,15 +646,19 @@
             try {
                 // Get customer name from input
                 const customerName = document.getElementById('customer-name').value.trim();
+                const customerPhone = document.getElementById('customer-phone').value.trim();
 
                 const response = await fetch('{{ route("kasir.checkout") }}', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
+                        'Accept': 'application/json',
                         'X-CSRF-TOKEN': '{{ csrf_token() }}'
                     },
                     body: JSON.stringify({
-                        nama_pelanggan: customerName || null
+                        nama_pelanggan: customerName || null,
+                        no_hp: customerPhone || null,
+                        ...opsiCheckout()
                     })
                 });
 
@@ -671,14 +669,13 @@
                         title: 'Transaksi Berhasil!',
                         html: `
                             <div class="text-center">
-                                <p class="mb-2"><strong>Kode Transaksi:</strong> ${data.kode_transaksi}</p>
-                                ${customerName ? `<p class="mb-2"><strong>Nama Pelanggan:</strong> ${customerName}</p>` : ''}
-                                <p class="text-lg font-semibold">Total: Rp ${data.total.toLocaleString('id-ID')}</p>
+                                <p class="mb-2"><strong>Kode Transaksi:</strong> ${esc(data.kode_transaksi)}</p>
+                                ${customerName ? `<p class="mb-2"><strong>Nama Pelanggan:</strong> ${esc(customerName)}</p>` : ''}
+                                <p class="text-lg font-semibold">Total: ${rp(data.total)}</p>
+                                <p class="mt-3"><a href="${esc(data.struk_url)}" target="_blank" rel="noopener" class="underline">Buka struk untuk dicetak</a></p>
                             </div>
                         `,
                         icon: 'success',
-                        timer: 3000,
-                        timerProgressBar: true,
                         ...getSweetAlertConfig('success')
                     });
 
@@ -710,29 +707,103 @@
             }
         }
 
+        // ---- gitcafe: total, diskon, dan stempel (dihitung server lewat /kasir/hitung) ----
+        const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+        let pelanggan = null;
+
+        // Hitung ulang setelah semua request keranjang selesai, supaya server membaca keranjang terbaru.
+        let cartRequests = 0;
+        const nativeFetch = window.fetch.bind(window);
+        window.fetch = (url, ...rest) => {
+            const isCart = String(url).includes('/kasir/cart/');
+            if (isCart) cartRequests++;
+            return nativeFetch(url, ...rest).finally(() => {
+                if (isCart && --cartRequests === 0) refreshTotal();
+            });
+        };
+
+        async function refreshTotal() {
+            const err = document.getElementById('cart-error');
+            err.classList.add('hidden');
+            if (Object.keys(cart).length === 0) {
+                document.getElementById('cart-subtotal').textContent = rp(0);
+                document.getElementById('cart-total').textContent = rp(0);
+                document.getElementById('row-diskon').classList.add('hidden');
+                return;
+            }
+            const res = await nativeFetch('{{ route("kasir.hitung") }}', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}'},
+                body: JSON.stringify(opsiCheckout()),
+            });
+            const data = await res.json();
+            if (!data.success) {
+                err.textContent = data.message || 'Gagal menghitung total.';
+                err.classList.remove('hidden');
+                document.getElementById('opt-tukar').checked = false;
+                return;
+            }
+            document.getElementById('cart-subtotal').textContent = rp(data.subtotal);
+            document.getElementById('cart-total').textContent = rp(data.total);
+            document.getElementById('row-diskon').classList.toggle('hidden', data.diskon_nominal === 0);
+            document.getElementById('cart-diskon').textContent = '-' + rp(data.diskon_nominal);
+            document.getElementById('cart-diskon-jenis').textContent = data.diskon_jenis ? '# ' + data.diskon_jenis : '';
+        }
+
+        function opsiCheckout() {
+            return {
+                mahasiswa: document.getElementById('opt-mahasiswa').checked,
+                tukar_stempel: document.getElementById('opt-tukar').checked,
+            };
+        }
+
+        async function cekPelanggan() {
+            const box = document.getElementById('stempel-info');
+            const tukar = document.getElementById('opt-tukar');
+            const noHp = document.getElementById('customer-phone').value.trim();
+            pelanggan = null;
+            tukar.checked = false;
+            tukar.disabled = true;
+            box.classList.remove('hidden');
+            if (!noHp) { box.classList.add('hidden'); refreshTotal(); return; }
+
+            const res = await nativeFetch('{{ route("kasir.pelanggan") }}?no_hp=' + encodeURIComponent(noHp), {headers: {'Accept': 'application/json'}});
+            const data = await res.json();
+            if (!data.success) { box.innerHTML = `<p class="text-red-600 dark:text-red-400">${esc(data.message)}</p>`; return; }
+
+            pelanggan = data;
+            tukar.disabled = !data.bisa_tukar;
+            const nama = document.getElementById('customer-name');
+            if (!nama.value && data.nama) nama.value = data.nama;
+
+            const log = data.log.map(l => `<p><span class="text-gc-accent">${esc(l.kode)}</span> ${esc(l.tanggal)}`
+                + (l.didapat ? ` <span class="text-gc-code">+${l.didapat}</span>` : '')
+                + (l.ditukar ? ` <span class="text-gc-code">-${l.ditukar}</span>` : '') + '</p>').join('');
+            box.innerHTML = `<p class="text-gc-code">$ git log --stempel</p>`
+                + (data.terdaftar
+                    ? `<p>commit history: <strong>${data.stempel}</strong> stempel${data.bisa_tukar ? ', bisa tukar 1 minuman gratis' : ` (${data.per_reward - data.stempel} lagi)`}</p>${log}`
+                    : `<p>Pelanggan baru. Didaftarkan otomatis saat checkout.</p>`);
+            refreshTotal();
+        }
+
         // CSS for tabs and initialization
         document.addEventListener('DOMContentLoaded', function() {
             // Initialize cart
             initializeCart();
             updateCartDisplay();
+            refreshTotal();
 
             // Add tab styling
             const style = document.createElement('style');
             style.textContent = `
                 .category-tab {
-                    color: rgb(107 114 128);
+                    color: rgb(var(--gc-muted));
                     border-color: transparent;
                 }
                 .active-tab {
-                    color: rgb(59 130 246) !important;
-                    border-color: rgb(59 130 246) !important;
-                }
-                .dark .category-tab {
-                    color: rgb(156 163 175);
-                }
-                .dark .active-tab {
-                    color: rgb(96 165 250) !important;
-                    border-color: rgb(96 165 250) !important;
+                    color: rgb(var(--gc-accent)) !important;
+                    border-color: rgb(var(--gc-accent)) !important;
                 }
             `;
             document.head.appendChild(style);

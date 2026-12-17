@@ -35,7 +35,7 @@
                             </div>
                             <div class="flex">
                                 <span class="w-32 text-gray-600 dark:text-gray-400">Gaji:</span>
-                                <span>Rp {{ number_format($karyawan->gaji, 0, ',', '.') }}</span>
+                                <span>{{ rupiah($karyawan->gaji) }}</span>
                             </div>
                             <div class="flex">
                                 <span class="w-32 text-gray-600 dark:text-gray-400">Status:</span>

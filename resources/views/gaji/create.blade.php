@@ -86,12 +86,12 @@
                             <div class="space-y-2 text-sm">
                                 <div class="flex justify-between">
                                     <span>Gaji Pokok:</span>
-                                    <span id="preview-gaji-pokok" class="font-medium">Rp 0</span>
+                                    <span id="preview-gaji-pokok" class="font-medium">Rp0</span>
                                 </div>
                                 <div class="pt-2 border-t border-gray-300 dark:border-gray-600">
                                     <div class="flex justify-between text-base font-semibold">
                                         <span>Total Gaji:</span>
-                                        <span id="preview-total" class="text-blue-600 dark:text-blue-400">Rp 0</span>
+                                        <span id="preview-total" class="text-blue-600 dark:text-blue-400">Rp0</span>
                                     </div>
                                 </div>
                             </div>
@@ -122,7 +122,7 @@
             const previewTotal = document.getElementById('preview-total');
 
             function formatRupiah(angka) {
-                return 'Rp ' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                return 'Rp' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
             }
 
             function updatePreview() {

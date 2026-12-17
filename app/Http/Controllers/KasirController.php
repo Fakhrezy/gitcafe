@@ -3,9 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Menu;
+use App\Models\Pelanggan;
+use App\Models\Promo;
 use App\Models\Transaksi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class KasirController extends Controller
 {
@@ -26,10 +29,8 @@ class KasirController extends Controller
 
         // Ambil semua menu untuk POS
         $menuTersedia = Menu::all();
-
-        // Grup menu berdasarkan kategori
-        $menuMakanan = Menu::where('kategori', 'makanan')->get();
-        $menuMinuman = Menu::where('kategori', 'minuman')->get();
+        $menuPerKategori = Menu::perKategori();
+        $promo = Promo::aktif();
 
         return view('kasir.dashboard', compact(
             'user',
@@ -37,8 +38,8 @@ class KasirController extends Controller
             'totalPendapatanHari',
             'transaksiTerbaru',
             'menuTersedia',
-            'menuMakanan',
-            'menuMinuman'
+            'menuPerKategori',
+            'promo'
         ));
     }
 
@@ -61,7 +62,9 @@ class KasirController extends Controller
         } else {
             $cart[$request->menu_id] = [
                 'id' => $menu->id,
-                'nama' => $menu->nama,
+                'slug' => $menu->slug,
+                'nama' => $menu->nama_lengkap,
+                'kategori' => $menu->kategori,
                 'harga' => $menu->harga,
                 'jumlah' => $jumlah,
                 'subtotal' => $menu->harga * $jumlah,
@@ -134,6 +137,52 @@ class KasirController extends Controller
         ]);
     }
 
+    /** Rincian total keranjang saat ini (pratinjau di layar kasir). */
+    public function hitung(Request $request)
+    {
+        $opsi = $this->opsiCheckout($request);
+        $cart = session()->get('cart', []);
+        $promo = Promo::aktif();
+
+        try {
+            $hasil = Transaksi::hitung(array_values($cart), $opsi['mahasiswa'], $promo, $opsi['tukar_stempel']);
+        } catch (\InvalidArgumentException $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+        }
+
+        return response()->json(['success' => true, 'promo' => $promo?->only('nama', 'persen')] + $hasil);
+    }
+
+    /** Cari pelanggan commit history lewat no. HP, beserta riwayat stempelnya. */
+    public function pelanggan(Request $request)
+    {
+        $noHp = Pelanggan::normalisasiNoHp($request->query('no_hp'));
+        if (! $noHp) {
+            return response()->json(['success' => false, 'message' => 'Nomor HP tidak valid. Contoh: 081234567890'], 422);
+        }
+
+        $pelanggan = Pelanggan::where('no_hp', $noHp)->first();
+
+        return response()->json([
+            'success' => true,
+            'terdaftar' => (bool) $pelanggan,
+            'no_hp' => $noHp,
+            'nama' => $pelanggan?->nama,
+            'stempel' => $pelanggan?->stempel ?? 0,
+            'per_reward' => Pelanggan::STEMPEL_PER_REWARD,
+            'bisa_tukar' => $pelanggan?->bisa_tukar ?? false,
+            'log' => $pelanggan ? $pelanggan->transaksis()
+                ->where(fn ($q) => $q->where('stempel_didapat', '>', 0)->orWhere('stempel_ditukar', '>', 0))
+                ->latest('id')->take(5)->get()
+                ->map(fn ($t) => [
+                    'kode' => $t->kode_transaksi,
+                    'tanggal' => $t->created_at->timezone('Asia/Jakarta')->format('d M Y H:i'),
+                    'didapat' => $t->stempel_didapat,
+                    'ditukar' => $t->stempel_ditukar,
+                ]) : [],
+        ]);
+    }
+
     public function checkout(Request $request)
     {
         $cart = session()->get('cart', []);
@@ -145,29 +194,64 @@ class KasirController extends Controller
             ], 400);
         }
 
-        // Hitung total transaksi
-        $totalTransaksi = array_sum(array_column($cart, 'subtotal'));
-
-        // Siapkan data pesanan
-        $pesanan = [];
-        foreach ($cart as $item) {
-            $pesanan[] = [
-                'menu_id' => $item['id'],
-                'nama' => $item['nama'],
-                'harga' => $item['harga'],
-                'jumlah' => $item['jumlah'],
-                'subtotal' => $item['subtotal']
-            ];
+        $opsi = $this->opsiCheckout($request);
+        $noHp = Pelanggan::normalisasiNoHp($request->input('no_hp'));
+        if ($request->filled('no_hp') && ! $noHp) {
+            return response()->json(['success' => false, 'message' => 'Nomor HP tidak valid. Contoh: 081234567890'], 422);
         }
 
-        // Simpan transaksi ke database
-        $transaksi = Transaksi::create([
-            'tanggal_transaksi' => now(),
-            'pesanan' => $pesanan,
-            'total_transaksi' => $totalTransaksi,
-            'nama_pelanggan' => $request->input('nama_pelanggan'),
-            'status' => 'antri' // Status antri untuk diproses barista/dapur
-        ]);
+        try {
+            $transaksi = DB::transaction(function () use ($request, $cart, $opsi, $noHp) {
+                $pelanggan = null;
+                if ($noHp) {
+                    Pelanggan::firstOrCreate(['no_hp' => $noHp], ['nama' => $request->input('nama_pelanggan')]);
+                    $pelanggan = Pelanggan::where('no_hp', $noHp)->lockForUpdate()->first();
+                }
+
+                if ($opsi['tukar_stempel'] && ! $pelanggan?->bisa_tukar) {
+                    throw new \InvalidArgumentException('Stempel belum cukup untuk ditukar (butuh ' . Pelanggan::STEMPEL_PER_REWARD . ').');
+                }
+
+                $hasil = Transaksi::hitung(array_values($cart), $opsi['mahasiswa'], Promo::aktif(), $opsi['tukar_stempel']);
+
+                $pesanan = array_map(fn ($item) => [
+                    'menu_id' => $item['id'],
+                    'slug' => $item['slug'],
+                    'nama' => $item['nama'],
+                    'kategori' => $item['kategori'],
+                    'harga' => $item['harga'],
+                    'jumlah' => (int) $item['jumlah'],
+                    'gratis' => $item['gratis'],
+                    'subtotal' => $item['harga'] * $item['jumlah'],
+                ], $hasil['items']);
+
+                $transaksi = Transaksi::create([
+                    'tanggal_transaksi' => now(),
+                    'pesanan' => $pesanan,
+                    'subtotal' => $hasil['subtotal'],
+                    'diskon_jenis' => $hasil['diskon_jenis'],
+                    'diskon_persen' => $hasil['diskon_persen'],
+                    'diskon_nominal' => $hasil['diskon_nominal'],
+                    'total_transaksi' => $hasil['total'],
+                    'nama_pelanggan' => $request->input('nama_pelanggan') ?: $pelanggan?->nama,
+                    'pelanggan_id' => $pelanggan?->id,
+                    'stempel_didapat' => $pelanggan ? $hasil['stempel_didapat'] : 0,
+                    'stempel_ditukar' => $pelanggan ? $hasil['stempel_ditukar'] : 0,
+                    // Pesanan yang isinya hanya layanan (photobooth) tidak perlu dibuat barista
+                    'status' => collect($pesanan)->every(fn ($i) => in_array($i['kategori'], Menu::KATEGORI_LAYANAN)) ? 'selesai' : 'antri',
+                ]);
+
+                if ($pelanggan) {
+                    $pelanggan->stempel += $transaksi->stempel_didapat - $transaksi->stempel_ditukar;
+                    $pelanggan->nama = $pelanggan->nama ?: $request->input('nama_pelanggan');
+                    $pelanggan->save();
+                }
+
+                return $transaksi;
+            });
+        } catch (\InvalidArgumentException $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+        }
 
         // Clear cart setelah checkout
         session()->forget('cart');
@@ -176,19 +260,28 @@ class KasirController extends Controller
             'success' => true,
             'message' => 'Transaksi berhasil disimpan',
             'kode_transaksi' => $transaksi->kode_transaksi,
-            'total' => $totalTransaksi
+            'total' => $transaksi->total_transaksi,
+            'struk_url' => route('kasir.struk', $transaksi),
         ]);
-    }    public function transaksi()
-    {
-        $transaksi = Transaksi::orderBy('created_at', 'desc')
-            ->paginate(20);
-
-        return view('kasir.transaksi', compact('transaksi'));
     }
 
-    public function menu()
+    /** Struk gaya terminal, siap dicetak. */
+    public function struk(Transaksi $transaksi)
     {
-        $menu = Menu::all();
-        return view('kasir.menu', compact('menu'));
+        return view('kasir.struk', ['transaksi' => $transaksi->load('pelanggan')]);
+    }
+
+    private function opsiCheckout(Request $request): array
+    {
+        $request->validate([
+            'mahasiswa' => 'sometimes|boolean',
+            'tukar_stempel' => 'sometimes|boolean',
+            'nama_pelanggan' => 'nullable|string|max:100',
+        ]);
+
+        return [
+            'mahasiswa' => $request->boolean('mahasiswa'),
+            'tukar_stempel' => $request->boolean('tukar_stempel'),
+        ];
     }
 }

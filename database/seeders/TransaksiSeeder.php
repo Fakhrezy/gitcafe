@@ -49,7 +49,7 @@ class TransaksiSeeder extends Seeder
 
                     $pesanan[] = [
                         'menu_id' => $menu->id,
-                        'nama_menu' => $menu->nama,
+                        'nama_menu' => $menu->nama_lengkap,
                         'harga' => $menu->harga,
                         'jumlah' => $jumlah,
                         'subtotal' => $subtotal

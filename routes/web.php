@@ -5,8 +5,17 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    // Jam buka gitcafe: setiap hari 10.00-23.00 WIB (product.md §4)
+    $jam = now('Asia/Jakarta')->format('H:i');
+
+    return view('welcome', [
+        'menuPerKategori' => \App\Models\Menu::perKategori(),
+        'buka' => $jam >= '10:00' && $jam < '23:00',
+        'acaras' => \App\Models\Acara::mendatang()->take(3)->get(),
+    ]);
+})->name('home');
+
+Route::get('/daftar-menu', fn () => view('menu-publik', ['menuPerKategori' => \App\Models\Menu::perKategori()]))->name('menu.publik');
 
 Route::get('/dashboard', function () {
     /** @var \App\Models\User $user */
@@ -52,7 +61,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [\App\Http\Controllers\DashboardController::class, 'admin'])->name('admin.dashboard');
 
     // Route untuk mengelola karyawan
-    Route::resource('karyawan', \App\Http\Controllers\KaryawanController::class);
+    Route::resource('karyawan', \App\Http\Controllers\KaryawanController::class)->where(['karyawan' => '[0-9]+']);
 
     // Route untuk mengelola menu
     Route::resource('menu', \App\Http\Controllers\MenuController::class);
@@ -65,6 +74,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     // Route untuk mengelola transaksi
     Route::resource('transaksi', \App\Http\Controllers\TransaksiController::class);
+    Route::resource('promo', \App\Http\Controllers\PromoController::class)->only(['index', 'edit', 'update']);
+    Route::resource('acara', \App\Http\Controllers\AcaraController::class)->except('show');
+    Route::get('/laporan', [\App\Http\Controllers\LaporanController::class, 'index'])->name('laporan.index');
 
     // Route untuk kelola gaji berdasarkan posisi
     Route::resource('gaji', \App\Http\Controllers\GajiController::class);
@@ -74,8 +86,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 // Kasir - Point of Sale system
 Route::middleware(['auth', 'role:kasir'])->group(function () {
     Route::get('/kasir', [\App\Http\Controllers\KasirController::class, 'dashboard'])->name('kasir.dashboard');
-    Route::get('/kasir/transaksi', [\App\Http\Controllers\KasirController::class, 'transaksi'])->name('kasir.transaksi');
-    Route::get('/kasir/menu', [\App\Http\Controllers\KasirController::class, 'menu'])->name('kasir.menu');
 
     // Cart functionality
     Route::post('/kasir/cart/add', [\App\Http\Controllers\KasirController::class, 'addToCart'])->name('kasir.cart.add');
@@ -83,6 +93,9 @@ Route::middleware(['auth', 'role:kasir'])->group(function () {
     Route::post('/kasir/cart/update', [\App\Http\Controllers\KasirController::class, 'updateCart'])->name('kasir.cart.update');
     Route::post('/kasir/cart/clear', [\App\Http\Controllers\KasirController::class, 'clearCart'])->name('kasir.cart.clear');
     Route::post('/kasir/checkout', [\App\Http\Controllers\KasirController::class, 'checkout'])->name('kasir.checkout');
+    Route::post('/kasir/hitung', [\App\Http\Controllers\KasirController::class, 'hitung'])->name('kasir.hitung');
+    Route::get('/kasir/pelanggan', [\App\Http\Controllers\KasirController::class, 'pelanggan'])->name('kasir.pelanggan');
+    Route::get('/kasir/struk/{transaksi}', [\App\Http\Controllers\KasirController::class, 'struk'])->name('kasir.struk');
 });
 
 // Barista - Sistem antrian dan pembuatan pesanan
@@ -94,25 +107,12 @@ Route::middleware(['auth', 'role:barista'])->group(function () {
 });
 
 // Absensi untuk semua staff (semua posisi)
-Route::middleware(['auth', 'role:staff'])->group(function () {
+Route::middleware(['auth', 'role:staff|karyawan|kasir|barista'])->group(function () {
     // Absensi - halaman utama untuk semua staff
     Route::get('/absensi', [\App\Http\Controllers\KaryawanDashboardController::class, 'index'])->name('karyawan.dashboard');
     Route::post('/absensi', [\App\Http\Controllers\KaryawanDashboardController::class, 'absensi'])->name('karyawan.absensi');
     Route::get('/karyawan/profile', [\App\Http\Controllers\KaryawanDashboardController::class, 'profile'])->name('karyawan.profile');
     Route::get('/karyawan/riwayat-absensi', [\App\Http\Controllers\KaryawanDashboardController::class, 'riwayatAbsensi'])->name('karyawan.riwayat');
-
-    // Route tambahan untuk posisi tertentu (opsional)
-    Route::get('/antrian', function () {
-        return 'Halaman Barista - Antrian';
-    });
-    Route::get('/staff', function () {
-        return 'Halaman Staff';
-    })->name('staff.dashboard');
-});
-
-// Legacy: Route untuk role karyawan lama (jika masih ada)
-Route::middleware(['auth', 'role:karyawan'])->group(function () {
-    Route::get('/absensi-legacy', [\App\Http\Controllers\KaryawanDashboardController::class, 'index']);
 });
 
 require __DIR__.'/auth.php';

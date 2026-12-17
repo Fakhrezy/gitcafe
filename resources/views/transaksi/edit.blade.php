@@ -96,7 +96,7 @@
                                                 <option value="{{ $menu->id }}"
                                                     data-price="{{ $menu->harga }}"
                                                     {{ $existingItem['menu_id'] == $menu->id ? 'selected' : '' }}>
-                                                    {{ $menu->nama }} - {{ $menu->formatted_harga }}
+                                                    {{ $menu->nama_lengkap }} - {{ $menu->formatted_harga }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -110,7 +110,7 @@
                                             class="w-full px-3 py-2 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                                     </div>
                                     <div class="w-32 text-sm text-gray-600 dark:text-gray-300" x-data="{ subtotal: {{ isset($existingItem['subtotal']) ? $existingItem['subtotal'] : ($menus->find($existingItem['menu_id'])->harga ?? 0) * $existingItem['jumlah'] }} }">
-                                        <span x-text="'Rp ' + new Intl.NumberFormat('id-ID').format(subtotal)"></span>
+                                        <span x-text="'Rp' + new Intl.NumberFormat('id-ID').format(subtotal)"></span>
                                     </div>
                                 </div>
                             @endforeach
@@ -121,7 +121,7 @@
                     <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-700">
                         <div class="flex items-center justify-between">
                             <span class="text-lg font-medium text-gray-700 dark:text-gray-300">Total Transaksi:</span>
-                            <span class="text-xl font-bold text-blue-600 dark:text-blue-400" x-text="'Rp ' + new Intl.NumberFormat('id-ID').format(totalTransaksi)"></span>
+                            <span class="text-xl font-bold text-blue-600 dark:text-blue-400" x-text="'Rp' + new Intl.NumberFormat('id-ID').format(totalTransaksi)"></span>
                         </div>
                     </div>
 

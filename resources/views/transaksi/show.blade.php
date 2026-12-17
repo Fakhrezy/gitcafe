@@ -110,7 +110,7 @@
                                     } else {
                                         // Old structure - fetch from Menu model
                                         $menu = \App\Models\Menu::find($item['menu_id']);
-                                        $namaMenu = $menu ? $menu->nama : 'Menu tidak ditemukan';
+                                        $namaMenu = $menu ? $menu->nama_lengkap : 'Menu tidak ditemukan';
                                         $harga = $menu ? $menu->harga : 0;
                                         $subtotal = $harga * $item['jumlah'];
                                     }
@@ -123,7 +123,7 @@
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <div class="text-sm text-gray-900 dark:text-gray-100">
-                                            Rp {{ number_format($harga, 0, ',', '.') }}
+                                            {{ rupiah($harga) }}
                                         </div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
@@ -133,7 +133,7 @@
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-right">
                                         <div class="text-sm font-medium text-gray-900 dark:text-gray-100">
-                                            Rp {{ number_format($subtotal, 0, ',', '.') }}
+                                            {{ rupiah($subtotal) }}
                                         </div>
                                     </td>
                                 </tr>

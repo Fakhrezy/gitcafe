@@ -43,7 +43,7 @@
                         <div class="ml-4">
                             <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Penjualan Hari Ini</h4>
                             <p class="text-2xl font-bold text-green-600 dark:text-green-400">
-                                {{ 'Rp ' . number_format($stats['penjualan_hari_ini'], 0, ',', '.') }}
+                                {{ rupiah($stats['penjualan_hari_ini']) }}
                             </p>
                         </div>
                     </div>
@@ -296,7 +296,7 @@
                                 size: 11
                             },
                             callback: function(value) {
-                                return 'Rp ' + value.toLocaleString('id-ID');
+                                return 'Rp' + value.toLocaleString('id-ID');
                             }
                         },
                         grid: {

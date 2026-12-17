@@ -1,3 +1,35 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Navbar publik sticky (±4.5rem): lompatan ke #menu, #tempat, dst. tidak tertutup navbar. */
+html { scroll-padding-top: 5rem; }
+
+/* Token warna gitcafe (product.md §8). Nilai berupa "R G B" agar bisa dipakai dengan opacity Tailwind. */
+:root {
+    /* Tema terang */
+    --gc-bg: 244 234 219;      /* #F4EADB */
+    --gc-surface: 251 246 238; /* #FBF6EE */
+    --gc-text: 28 20 16;       /* #1C1410 */
+    --gc-muted: 94 78 64;      /* #5E4E40 */
+    --gc-accent: 156 85 23;    /* #9C5517: #B4651E dari spec hanya 3.7:1 di atas latar krem, gagal WCAG AA */
+    --gc-code: 74 112 56;      /* #4A7038 */
+}
+
+.dark {
+    /* Tema gelap (default) */
+    --gc-bg: 28 20 16;         /* #1C1410 */
+    --gc-surface: 42 31 24;    /* #2A1F18 */
+    --gc-text: 244 234 219;    /* #F4EADB */
+    --gc-muted: 201 184 163;   /* #C9B8A3 */
+    --gc-accent: 232 168 92;   /* #E8A85C */
+    --gc-code: 156 203 134;    /* #9CCB86 */
+}
+
+html {
+    color-scheme: light;
+}
+
+html.dark {
+    color-scheme: dark;
+}

@@ -17,11 +17,23 @@
 
                     <!-- Nama Menu -->
                     <div>
-                        <label for="nama" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nama Menu</label>
+                        <label for="nama" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nama Tema</label>
                         <input type="text" id="nama" name="nama" value="{{ old('nama', $menu->nama) }}"
                             class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('nama') border-red-500 @enderror"
-                            placeholder="Masukkan nama menu">
+                            placeholder="Contoh: Hello World">
                         @error('nama')
+                            <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Nama Asli -->
+                    <div>
+                        <label for="nama_asli" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Nama Asli</label>
+                        <input type="text" id="nama_asli" name="nama_asli" value="{{ old('nama_asli', $menu->nama_asli) }}"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('nama_asli') border-red-500 @enderror"
+                            placeholder="Contoh: Kopi susu gula aren" required>
+                        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Selalu tampil bersama nama tema supaya pelanggan umum tidak bingung.</p>
+                        @error('nama_asli')
                             <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
                         @enderror
                     </div>
@@ -34,8 +46,9 @@
                                 class="appearance-none w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('kategori') border-red-500 @enderror"
                                 style="-webkit-appearance: none; -moz-appearance: none; appearance: none;">
                                 <option value="">Pilih Kategori</option>
-                                <option value="makanan" {{ old('kategori', $menu->kategori) == 'makanan' ? 'selected' : '' }}>Makanan</option>
-                                <option value="minuman" {{ old('kategori', $menu->kategori) == 'minuman' ? 'selected' : '' }}>Minuman</option>
+                                @foreach(\App\Models\Menu::KATEGORI as $value => $label)
+                                    <option value="{{ $value }}" @selected(old('kategori', $menu->kategori) == $value)>{{ $label }}</option>
+                                @endforeach
                             </select>
 
                         </div>
@@ -101,16 +114,27 @@
                             <span class="absolute left-3 top-2 text-gray-500 dark:text-gray-400">Rp</span>
                             <input type="number" id="harga" name="harga" value="{{ old('harga', $menu->harga) }}"
                                 class="w-full pl-10 pr-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('harga') border-red-500 @enderror"
-                                placeholder="0" min="0" step="1000">
+                                placeholder="0" min="0" step="500">
                         </div>
                         @error('harga')
                             <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
                         @enderror
                     </div>
 
+                    <!-- Deskripsi -->
+                    <div>
+                        <label for="deskripsi" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Deskripsi <span class="font-normal text-gray-500 dark:text-gray-400">(opsional, tampil di halaman menu publik)</span></label>
+                        <textarea id="deskripsi" name="deskripsi" rows="3" maxlength="500"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('deskripsi') border-red-500 @enderror"
+                            placeholder="Contoh: espresso, susu segar, dan gula aren cair. Manisnya pas buat begadang.">{{ old('deskripsi', $menu->deskripsi) }}</textarea>
+                        @error('deskripsi')
+                            <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                        @enderror
+                    </div>
+
                     <!-- Resep -->
                     <div>
-                        <label for="resep" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Resep</label>
+                        <label for="resep" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Resep <span class="font-normal text-gray-500 dark:text-gray-400">(opsional)</span></label>
                         <textarea id="resep" name="resep" rows="5"
                             class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('resep') border-red-500 @enderror"
                             placeholder="Tulis resep atau cara pembuatan menu...">{{ old('resep', $menu->resep) }}</textarea>

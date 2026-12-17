@@ -60,10 +60,13 @@ class BaristaController extends Controller
             if (isset($pesananItem['menu_id'])) {
                 $menu = Menu::find($pesananItem['menu_id']);
                 if ($menu) {
+                    if (in_array($menu->kategori, Menu::KATEGORI_LAYANAN)) {
+                        continue; // photobooth: bukan tugas barista
+                    }
                     $detailResep[] = [
-                        'nama_menu' => $menu->nama,
+                        'nama_menu' => $menu->nama_lengkap,
                         'quantity' => $pesananItem['jumlah'] ?? $pesananItem['quantity'] ?? 1,
-                        'resep' => $menu->resep ?? 'Resep tidak tersedia',
+                        'resep' => $menu->resep ?: 'Resep belum diisi',
                         'kategori' => $menu->kategori,
                         'harga' => $menu->harga
                     ];
@@ -123,11 +126,14 @@ class BaristaController extends Controller
             if (isset($pesananItem['menu_id'])) {
                 $menu = Menu::find($pesananItem['menu_id']);
                 if ($menu) {
-                    $pesananData['resep'] = $menu->resep ?? 'Resep tidak tersedia';
+                    if (in_array($menu->kategori, Menu::KATEGORI_LAYANAN)) {
+                        continue; // photobooth: bukan tugas barista
+                    }
+                    $pesananData['resep'] = $menu->resep ?: 'Resep belum diisi';
                     $pesananData['kategori'] = $menu->kategori;
                     // Ensure nama is available - use from menu if not in pesanan
                     if (empty($pesananData['nama'])) {
-                        $pesananData['nama'] = $menu->nama;
+                        $pesananData['nama'] = $menu->nama_lengkap;
                     }
                 }
             } else {

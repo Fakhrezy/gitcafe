@@ -10,7 +10,7 @@
                 <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
                     <div>
                         <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Data Menu</h2>
-                        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Kelola menu makanan dan minuman cafe</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Kelola menu gitcafe: nama tema, nama asli, dan harga</p>
                     </div>
                 </div>
             </div>
@@ -50,7 +50,7 @@
                             </svg>
                         </div>
                         <div class="ml-4">
-                            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Makanan</h3>
+                            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Kue &amp; Gorengan</h3>
                             <p class="text-2xl font-bold text-orange-600 dark:text-orange-400">{{ $countByKategori['makanan'] }}</p>
                         </div>
                     </div>
@@ -82,7 +82,7 @@
                             <div class="relative">
                                 <input type="text" id="search" name="search"
                                     value="{{ request('search') }}"
-                                    placeholder="Cari berdasarkan nama menu atau resep..."
+                                    placeholder="Cari nama tema, nama asli, atau resep..."
                                     class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <svg class="h-5 w-5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -100,8 +100,9 @@
                                     class="appearance-none w-full bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg pl-3 pr-8 py-2 text-sm text-gray-700 dark:text-gray-100 hover:border-gray-400 dark:hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 cursor-pointer"
                                     style="-webkit-appearance: none; -moz-appearance: none; appearance: none;">
                                     <option value="all" {{ request('filter_kategori', 'all') == 'all' ? 'selected' : '' }}>Semua Kategori</option>
-                                    <option value="makanan" {{ request('filter_kategori') == 'makanan' ? 'selected' : '' }}>Makanan</option>
-                                    <option value="minuman" {{ request('filter_kategori') == 'minuman' ? 'selected' : '' }}>Minuman</option>
+                                    @foreach(\App\Models\Menu::KATEGORI as $value => $label)
+                                        <option value="{{ $value }}" @selected(request('filter_kategori') == $value)>{{ $label }}</option>
+                                    @endforeach
                                 </select>
                                 {{-- <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -192,18 +193,19 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ $menu->nama }}</div>
+                                    <div class="text-sm text-gray-500 dark:text-gray-400">{{ $menu->nama_asli }}</div>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <span class="px-2 py-1 text-xs font-semibold rounded-full
-                                        @if($menu->kategori == 'minuman') bg-cyan-100 dark:bg-cyan-900/30 text-cyan-800 dark:text-cyan-300
+                                        @if(in_array($menu->kategori, \App\Models\Menu::KATEGORI_MINUMAN)) bg-cyan-100 dark:bg-cyan-900/30 text-cyan-800 dark:text-cyan-300
                                         @else bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-300
                                         @endif">
-                                        {{ ucfirst($menu->kategori) }}
+                                        {{ $menu->kategori_label }}
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 font-medium">{{ $menu->formatted_harga }}</td>
                                 <td class="px-6 py-4">
-                                    <div class="text-sm text-gray-900 dark:text-gray-100 max-w-xs truncate">{{ $menu->resep }}</div>
+                                    <div class="text-sm text-gray-900 dark:text-gray-100 max-w-xs truncate">{{ $menu->resep ?: '—' }}</div>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                     <div class="flex items-center space-x-3">

@@ -10,7 +10,7 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Detail Menu</h3>
-                            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Informasi lengkap menu {{ $menu->nama }}</p>
+                            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Informasi lengkap menu {{ $menu->nama_lengkap }}</p>
                         </div>
                         <div class="flex space-x-2">
                             <a href="{{ route('menu.edit', $menu) }}"
@@ -51,6 +51,7 @@
                         <div class="flex-1">
                             <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300">Nama Menu</h4>
                             <p class="mt-1 text-lg font-semibold text-gray-900 dark:text-gray-100">{{ $menu->nama }}</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">{{ $menu->nama_asli }}</p>
                         </div>
                     </div>
 
@@ -66,10 +67,10 @@
                         <div class="flex-1">
                             <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300">Kategori</h4>
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium mt-1
-                                @if($menu->kategori == 'makanan') bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-300
+                                @if(!in_array($menu->kategori, \App\Models\Menu::KATEGORI_MINUMAN)) bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-300
                                 @else bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300
                                 @endif">
-                                {{ ucfirst($menu->kategori) }}
+                                {{ $menu->kategori_label }}
                             </span>
                         </div>
                     </div>
@@ -85,7 +86,7 @@
                         </div>
                         <div class="flex-1">
                             <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300">Harga</h4>
-                            <p class="mt-1 text-lg font-semibold text-gray-900 dark:text-gray-100">Rp {{ number_format($menu->harga, 0, ',', '.') }}</p>
+                            <p class="mt-1 text-lg font-semibold text-gray-900 dark:text-gray-100">{{ rupiah($menu->harga) }}</p>
                         </div>
                     </div>
 
@@ -101,7 +102,7 @@
                         <div class="flex-1">
                             <h4 class="text-sm font-medium text-gray-700 dark:text-gray-300">Resep</h4>
                             <div class="p-4 mt-2 rounded-lg bg-gray-50 dark:bg-gray-700">
-                                <p class="text-sm text-gray-900 whitespace-pre-line dark:text-gray-100">{{ $menu->resep }}</p>
+                                <p class="text-sm text-gray-900 whitespace-pre-line dark:text-gray-100">{{ $menu->resep ?: 'Resep belum diisi.' }}</p>
                             </div>
                         </div>
                     </div>

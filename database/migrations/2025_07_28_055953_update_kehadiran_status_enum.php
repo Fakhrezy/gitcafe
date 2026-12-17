@@ -18,7 +18,9 @@ return new class extends Migration
             ->update(['status_kehadiran' => 'hadir']);
 
         // Modify the enum column to remove 'terlambat'
-        DB::statement("ALTER TABLE kehadirans MODIFY COLUMN status_kehadiran ENUM('hadir', 'tidak_hadir', 'izin', 'sakit') NOT NULL");
+        Schema::table('kehadirans', function (Blueprint $table) {
+            $table->enum('status_kehadiran', ['hadir', 'tidak_hadir', 'izin', 'sakit'])->change();
+        });
     }
 
     /**
@@ -27,6 +29,8 @@ return new class extends Migration
     public function down(): void
     {
         // Restore the original enum with 'terlambat'
-        DB::statement("ALTER TABLE kehadirans MODIFY COLUMN status_kehadiran ENUM('hadir', 'tidak_hadir', 'terlambat', 'izin', 'sakit') NOT NULL");
+        Schema::table('kehadirans', function (Blueprint $table) {
+            $table->enum('status_kehadiran', ['hadir', 'tidak_hadir', 'terlambat', 'izin', 'sakit'])->change();
+        });
     }
 };
