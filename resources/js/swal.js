@@ -25,7 +25,7 @@ document.addEventListener('submit', async (e) => {
 
     const { isConfirmed } = await Swal.fire({
         icon: 'warning',
-        title: form.dataset.confirmTitle || 'Yakin?',
+        titleText: form.dataset.confirmTitle || 'Yakin?',
         text: form.dataset.confirm,
         showCancelButton: true,
         confirmButtonText: form.dataset.confirmButton || 'Ya, hapus',
@@ -44,6 +44,6 @@ document.addEventListener('submit', async (e) => {
 // Pesan flash dari server: <div id="flash" data-success="..." data-error="..."> di layout.
 document.addEventListener('DOMContentLoaded', () => {
     const flash = document.getElementById('flash');
-    if (flash?.dataset.success) Toast.fire({ icon: 'success', title: flash.dataset.success });
-    if (flash?.dataset.error) Swal.fire({ icon: 'error', title: 'Gagal', text: flash.dataset.error });
+    if (flash?.dataset.success) Toast.fire({ icon: 'success', titleText: flash.dataset.success });
+    if (flash?.dataset.error) Swal.fire({ icon: 'error', titleText: 'Gagal', text: flash.dataset.error });
 });

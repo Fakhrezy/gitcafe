@@ -327,7 +327,7 @@
                 const errors = @json($errors->all());
                 let errorList = '<ul class="text-sm text-left">';
                 errors.forEach(error => {
-                    errorList += `<li class="mb-1">• ${error}</li>`;
+                    errorList += `<li class="mb-1">• ${error.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')}</li>`;
                 });
                 errorList += '</ul>';
 
