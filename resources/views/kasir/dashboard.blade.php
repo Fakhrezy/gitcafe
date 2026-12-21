@@ -7,6 +7,31 @@
 
     <div class="py-6">
         <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
+            @if($menungguBayar->isNotEmpty())
+                {{-- ponytail: muncul saat halaman dimuat; tambahkan polling kalau kasir sering melewatkan pesanan baru --}}
+                <section class="p-6 mb-6 bg-white border border-amber-300 rounded-lg shadow-sm dark:bg-gray-800 dark:border-amber-700" aria-labelledby="judul-meja">
+                    <h3 id="judul-meja" class="mb-1 text-lg font-semibold text-gray-900 dark:text-gray-100">Pesanan meja menunggu bayar QRIS ({{ $menungguBayar->count() }})</h3>
+                    <p class="mb-4 text-sm text-gray-600 dark:text-gray-400">Cocokkan nominal dengan mutasi QRIS, lalu tekan Lunas agar pesanan masuk antrian barista.</p>
+                    <ul class="divide-y divide-gray-200 dark:divide-gray-700">
+                        @foreach($menungguBayar as $t)
+                            <li class="flex flex-wrap items-center gap-4 py-3">
+                                <div class="flex-1 min-w-[12rem] text-sm text-gray-900 dark:text-gray-100">
+                                    <p class="font-semibold">{{ $t->meja }} · {{ $t->nama_pelanggan }} <span class="font-mono font-normal text-gray-500">{{ $t->kode_transaksi }}</span></p>
+                                    <p class="text-gray-600 dark:text-gray-400">{{ collect($t->pesanan)->map(fn ($i) => $i['jumlah'] . '× ' . $i['nama'])->join(', ') }} · {{ $t->created_at->timezone('Asia/Jakarta')->format('H:i') }}</p>
+                                </div>
+                                <p class="font-mono text-lg font-bold text-gc-accent">{{ rupiah($t->total_transaksi) }}</p>
+                                <form method="POST" action="{{ route('kasir.meja.lunas', $t) }}">@csrf
+                                    <button class="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500">Lunas</button>
+                                </form>
+                                <form method="POST" action="{{ route('kasir.meja.batal', $t) }}" data-confirm="Pesanan {{ $t->meja }} ({{ $t->nama_pelanggan }}) dibatalkan. Lanjutkan?" data-confirm-title="Batalkan pesanan?" data-confirm-button="Ya, batalkan">@csrf
+                                    <button class="px-4 py-2 text-sm font-medium text-red-700 border border-red-300 rounded-lg dark:text-red-400 dark:border-red-700 hover:bg-red-50 dark:hover:bg-red-900/20 focus:outline-none focus:ring-2 focus:ring-red-500">Batal</button>
+                                </form>
+                            </li>
+                        @endforeach
+                    </ul>
+                </section>
+            @endif
+
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <!-- Menu Section -->
                 <div class="lg:col-span-2">
@@ -96,7 +121,7 @@
                 <!-- Cart Section -->
                     <div class="lg:col-span-1">
                     <div class="sticky p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700 top-6">
-                        <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
                             <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Keranjang</h3>
                             <span id="cart-count" class="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 text-xs font-medium px-2.5 py-0.5 rounded-full">0</span>
                         </div>
@@ -112,7 +137,7 @@
 
                         @if($promo)
                         <p class="px-3 py-2 mb-4 text-sm rounded-lg bg-blue-50 text-blue-900 dark:bg-blue-900/40 dark:text-blue-100">
-                            Promo <strong>{{ $promo->nama }}</strong> aktif: diskon {{ $promo->persen }}% dan photobooth gratis untuk tiap paket Deploy.
+                            Promo <strong>{{ $promo->nama }}</strong> aktif: {{ $promo->deskripsi }}.
                         </p>
                         @endif
 
@@ -147,12 +172,12 @@
 
                         <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
                             <dl class="mb-4 space-y-1 text-sm">
-                                <div class="flex justify-between text-gray-600 dark:text-gray-300"><dt>Subtotal</dt><dd id="cart-subtotal" class="font-mono">Rp0</dd></div>
+                                <div class="flex justify-between text-gray-600 dark:text-gray-300 flex-wrap gap-3"><dt>Subtotal</dt><dd id="cart-subtotal" class="font-mono">Rp0</dd></div>
                                 <div id="row-diskon" class="hidden">
-                                    <div class="flex justify-between text-green-700 dark:text-green-400"><dt>Potongan</dt><dd id="cart-diskon" class="font-mono">-Rp0</dd></div>
+                                    <div class="flex justify-between text-green-700 dark:text-green-400 flex-wrap gap-3"><dt>Potongan</dt><dd id="cart-diskon" class="font-mono">-Rp0</dd></div>
                                     <p id="cart-diskon-jenis" class="text-xs text-gray-500 dark:text-gray-400"></p>
                                 </div>
-                                <div class="flex items-center justify-between pt-1">
+                                <div class="flex items-center justify-between pt-1 flex-wrap gap-3">
                                     <dt class="text-lg font-semibold text-gray-900 dark:text-gray-100">Total</dt>
                                     <dd id="cart-total" class="font-mono text-xl font-bold text-gc-accent">Rp0</dd>
                                 </div>
@@ -175,8 +200,6 @@
         </div>
     </div>
 
-    <!-- SweetAlert2 CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Custom SweetAlert2 Styles -->
     <style>
@@ -509,7 +532,7 @@
                     if (clearCartBtn) clearCartBtn.disabled = false;
 
                     cartItemsContainer.innerHTML = Object.values(cart).map(item => `
-                        <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-700">
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-700 flex-wrap gap-3">
                             <div class="flex-1">
                                 <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">${item.nama || 'Unknown Item'}</h4>
                                 <p class="text-sm text-gray-500 dark:text-gray-400">Rp${(item.harga || 0).toLocaleString('id-ID')}</p>

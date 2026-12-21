@@ -8,7 +8,7 @@
             <!-- Header -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
                 <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between flex-wrap gap-3">
                         <div>
                             <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Detail Kehadiran</h2>
                             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
@@ -55,7 +55,7 @@
                             </div>
 
                             <div class="pt-4 space-y-3 border-t border-gray-200 dark:border-gray-700">
-                                <div class="flex justify-between">
+                                <div class="flex justify-between flex-wrap gap-3">
                                     <span class="text-sm font-medium text-gray-500 dark:text-gray-400">Posisi:</span>
                                     <span class="px-2 py-1 text-xs font-semibold rounded-full
                                         @if($kehadiran->karyawan->posisi == 'barista') bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400
@@ -65,15 +65,15 @@
                                         {{ ucfirst($kehadiran->karyawan->posisi) }}
                                     </span>
                                 </div>
-                                <div class="flex justify-between">
+                                <div class="flex justify-between flex-wrap gap-3">
                                     <span class="text-sm font-medium text-gray-500 dark:text-gray-400">No. Telepon:</span>
                                     <span class="text-sm text-gray-900 dark:text-gray-100">{{ $kehadiran->karyawan->no_telepon }}</span>
                                 </div>
-                                <div class="flex justify-between">
+                                <div class="flex justify-between flex-wrap gap-3">
                                     <span class="text-sm font-medium text-gray-500 dark:text-gray-400">Alamat:</span>
                                     <span class="text-sm text-right text-gray-900 dark:text-gray-100 max-w-32">{{ $kehadiran->karyawan->alamat }}</span>
                                 </div>
-                                <div class="flex justify-between">
+                                <div class="flex justify-between flex-wrap gap-3">
                                     <span class="text-sm font-medium text-gray-500 dark:text-gray-400">Bergabung:</span>
                                     <span class="text-sm text-gray-900 dark:text-gray-100">{{ $kehadiran->karyawan->created_at->format('d M Y') }}</span>
                                 </div>
@@ -199,10 +199,10 @@
 
             <!-- Action Buttons -->
             <div class="p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between flex-wrap gap-3">
                     <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Aksi</h3>
                     <form action="{{ route('kehadiran.destroy', $kehadiran) }}" method="POST" class="inline"
-                          onsubmit="return confirm('Apakah Anda yakin ingin menghapus data kehadiran ini?')">
+                          data-confirm="Apakah Anda yakin ingin menghapus data kehadiran ini?">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white transition duration-150 ease-in-out bg-red-600 border border-transparent rounded-lg dark:bg-red-700 hover:bg-red-700 dark:hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">

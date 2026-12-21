@@ -15,14 +15,14 @@
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     </head>
     <body class="font-sans antialiased">
-        <div class="flex min-h-screen bg-gray-100 dark:bg-gray-900" x-data="{ sidebarOpen: false, sidebarMinimized: false }">
+        <div class="flex min-h-screen bg-gray-100 dark:bg-gray-900" x-data="{ sidebarOpen: false, sidebarMinimized: false }" @keydown.escape.window="sidebarOpen = false">
             <!-- Sidebar -->
-            <div class="fixed inset-y-0 left-0 z-50 transition-all duration-300 ease-in-out transform bg-white shadow-lg dark:bg-gray-800 lg:relative lg:flex lg:flex-col"
+            <div class="fixed inset-y-0 left-0 z-50 flex flex-col transition-all duration-300 ease-in-out transform bg-white shadow-lg dark:bg-gray-800 lg:relative lg:translate-x-0"
                  :class="{
                      'w-64': !sidebarMinimized,
                      'w-16': sidebarMinimized,
-                     'translate-x-0': sidebarOpen || window.innerWidth >= 1024,
-                     '-translate-x-full': !sidebarOpen && window.innerWidth < 1024
+                     'translate-x-0': sidebarOpen,
+                     '-translate-x-full': !sidebarOpen
                  }">
                 <!-- Sidebar Header -->
                 <div class="flex items-center flex-shrink-0 h-16 px-4 border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800"
@@ -180,6 +180,10 @@
                         <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>
                     </x-admin-nav-link>
 
+                    <x-admin-nav-link route="meja.qr" match="meja.*" label="QR Meja">
+                        <rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>
+                    </x-admin-nav-link>
+
                     <x-admin-nav-link route="laporan.index" match="laporan.*" label="Laporan">
                         <path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/>
                     </x-admin-nav-link>
@@ -224,28 +228,28 @@
                 <div class="relative z-10 flex flex-shrink-0 h-16 bg-white shadow dark:bg-gray-800">
                     <!-- Mobile menu button -->
                     <button class="px-4 text-gray-500 border-r border-gray-200 dark:border-gray-600 dark:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 lg:hidden"
-                            @click="sidebarOpen = true">
+                            @click="sidebarOpen = true" aria-label="Buka menu">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
                     </button>
 
                     <!-- Top bar content -->
-                    <div class="flex justify-between flex-1 px-4">
-                        <div class="flex items-center flex-1">
+                    <div class="flex justify-between flex-1 min-w-0 px-3 sm:px-4">
+                        <div class="flex items-center flex-1 min-w-0">
                             <!-- Page title -->
                             @isset($header)
-                                <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">
+                                <h1 class="text-lg font-semibold text-gray-900 truncate sm:text-2xl dark:text-gray-100">
                                     {{ $header }}
                                 </h1>
                             @endisset
                         </div>
 
                         <!-- User info -->
-                        <div class="flex items-center ml-4 md:ml-6">
+                        <div class="flex items-center ml-3 shrink-0 md:ml-6">
                             <x-theme-toggle class="mr-3" />
                             <!-- User info -->
-                            <div class="text-sm text-gray-700 dark:text-gray-300">
+                            <div class="hidden text-sm text-gray-700 md:block dark:text-gray-300">
                                 <span class="font-medium">{{ Auth::user()->name }}</span>
                                 <span class="text-gray-500 dark:text-gray-400">| {{ ucfirst(Auth::user()->role ?? 'No Role') }}</span>
                                 @if(Auth::user()->getRoleNames()->isNotEmpty())
@@ -262,5 +266,6 @@
                 </main>
             </div>
         </div>
+        <div id="flash" hidden data-success="{{ session('success') }}" data-error="{{ session('error') }}"></div>
     </body>
 </html>

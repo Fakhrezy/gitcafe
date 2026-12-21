@@ -8,7 +8,7 @@
             <!-- Header Section -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
                 <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between flex-wrap gap-3">
                         <div>
                             <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Edit Data Gaji</h2>
                             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Ubah struktur gaji untuk posisi {{ ucfirst($gaji->posisi) }}</p>
@@ -32,22 +32,22 @@
                         <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Nilai Saat Ini</h3>
                     </div>
                     <div class="p-6 space-y-4">
-                        <div class="flex justify-between">
+                        <div class="flex justify-between flex-wrap gap-3">
                             <span class="text-gray-600 dark:text-gray-400">Posisi:</span>
                             <span class="font-medium text-gray-900 dark:text-gray-100">{{ ucfirst($gaji->posisi) }}</span>
                         </div>
-                        <div class="flex justify-between">
+                        <div class="flex justify-between flex-wrap gap-3">
                             <span class="text-gray-600 dark:text-gray-400">Gaji Pokok:</span>
                             <span class="font-medium text-gray-900 dark:text-gray-100">{{ rupiah($gaji->gaji_pokok) }}</span>
                         </div>
-                        <div class="flex justify-between">
+                        <div class="flex justify-between flex-wrap gap-3">
                             <span class="text-gray-600 dark:text-gray-400">Status:</span>
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $gaji->is_active ? 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300' : 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-300' }}">
                                 {{ $gaji->is_active ? 'Aktif' : 'Tidak Aktif' }}
                             </span>
                         </div>
                         <div class="pt-4 border-t border-gray-200 dark:border-gray-600">
-                            <div class="flex justify-between text-lg font-semibold">
+                            <div class="flex justify-between text-lg font-semibold flex-wrap gap-3">
                                 <span>Total Gaji:</span>
                                 <span class="text-blue-600 dark:text-blue-400">{{ rupiah($gaji->total_gaji) }}</span>
                             </div>
@@ -119,12 +119,12 @@
                             <div class="p-4 border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
                                 <h4 class="mb-3 text-sm font-medium text-gray-800 dark:text-gray-100">Preview Perubahan</h4>
                                 <div class="space-y-2 text-sm">
-                                    <div class="flex justify-between">
+                                    <div class="flex justify-between flex-wrap gap-3">
                                         <span>Gaji Pokok:</span>
                                         <span id="preview-gaji-pokok" class="font-medium">{{ rupiah($gaji->gaji_pokok) }}</span>
                                     </div>
                                     <div class="pt-2 border-t border-gray-300 dark:border-gray-600">
-                                        <div class="flex justify-between text-sm font-semibold">
+                                        <div class="flex justify-between text-sm font-semibold flex-wrap gap-3">
                                             <span>Total Gaji:</span>
                                             <span id="preview-total" class="text-blue-600 dark:text-blue-400">{{ rupiah($gaji->total_gaji) }}</span>
                                         </div>

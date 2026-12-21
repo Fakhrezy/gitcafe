@@ -64,7 +64,7 @@ class DashboardController extends Controller
             $menu = Menu::find($menuId);
             if ($menu) {
                 $topMenus->push([
-                    'nama_menu' => $menu->nama_lengkap, // Field yang benar adalah 'nama'
+                    'nama_menu' => $menu->nama, // Nama tema saja; nama lengkap terlalu panjang untuk label grafik
                     'total_terjual' => $menuCounts[$menuId]
                 ]);
             }

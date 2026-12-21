@@ -7,7 +7,7 @@
         <div class="max-w-4xl mx-auto">
             <!-- Header -->
             <div class="mb-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-                <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex-wrap gap-3">
                     <div>
                         <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Detail Karyawan</h2>
                         <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Informasi lengkap karyawan: {{ $karyawan->nama }}</p>
@@ -119,7 +119,7 @@
                             </a>
 
                             <form action="{{ route('karyawan.destroy', $karyawan) }}" method="POST"
-                                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus data karyawan {{ $karyawan->nama }}? Tindakan ini tidak dapat dibatalkan.')">
+                                  data-confirm="Apakah Anda yakin ingin menghapus data karyawan {{ $karyawan->nama }}? Tindakan ini tidak dapat dibatalkan.">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="flex items-center w-full p-3 transition-colors rounded-lg bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/30 group">

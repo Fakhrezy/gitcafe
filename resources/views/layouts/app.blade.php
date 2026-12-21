@@ -29,5 +29,6 @@
                 {{ $slot }}
             </main>
         </div>
+        <div id="flash" hidden data-success="{{ session('success') }}" data-error="{{ session('error') }}"></div>
     </body>
 </html>

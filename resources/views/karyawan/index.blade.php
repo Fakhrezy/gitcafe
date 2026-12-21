@@ -15,17 +15,6 @@
                 </div>
             </div>
 
-            @if(session('success'))
-                <div class="px-4 py-3 text-green-700 border border-green-200 rounded-lg bg-green-50 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300">
-                    <div class="flex">
-                        <svg class="w-5 h-5 mr-2 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        {{ session('success') }}
-                    </div>
-                </div>
-            @endif
-
             <!-- Statistics Cards -->
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
                 <div class="p-6 transition-shadow border border-blue-200 rounded-lg bg-blue-50 dark:bg-blue-900/20 dark:border-blue-800 hover:shadow-md">
@@ -229,7 +218,7 @@
                                                 Edit
                                             </a>
                                             <form action="{{ route('karyawan.destroy', $k) }}" method="POST" class="inline"
-                                                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus data karyawan ini?')">
+                                                  data-confirm="Apakah Anda yakin ingin menghapus data karyawan ini?">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="inline-flex items-center px-3 py-1 text-xs font-medium leading-4 text-red-700 transition duration-150 ease-in-out bg-red-100 border border-transparent rounded-md dark:text-red-400 dark:bg-red-900/30 hover:bg-red-200 dark:hover:bg-red-900/50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
@@ -263,9 +252,9 @@
                 <!-- Pagination -->
                 @if($karyawan->hasPages())
                 <div class="mt-6 bg-white border border-gray-200 rounded-lg shadow-sm">
-                    <div class="flex items-center justify-between px-6 py-4">
+                    <div class="flex items-center justify-between px-6 py-4 flex-wrap gap-3">
                         <!-- Mobile Pagination -->
-                        <div class="flex items-center justify-between flex-1 sm:hidden">
+                        <div class="flex items-center justify-between flex-1 sm:hidden flex-wrap gap-3">
                             <div class="text-sm text-gray-700">
                                 <span class="font-medium">{{ $karyawan->currentPage() }}</span>
                                 dari

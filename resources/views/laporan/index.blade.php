@@ -44,7 +44,8 @@
         <section class="{{ $tile }}">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Porsi pendapatan</h2>
             <p class="text-sm text-gray-600 dark:text-gray-400">Dari harga item setelah item gratis, sebelum diskon persen. Garis tegak = target porsi.</p>
-            <table class="w-full mt-4 text-sm">
+            <div class="overflow-x-auto">
+            <table class="w-full mt-4 text-sm min-w-[32rem]">
                 <thead class="text-left text-gray-600 dark:text-gray-400">
                     <tr>
                         <th class="py-2 font-medium">Kelompok</th>
@@ -71,6 +72,7 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
             <p class="mt-4 text-sm text-gray-600 dark:text-gray-400">Photobooth: {{ $photobooth['sesi'] }} sesi, {{ $photobooth['gratis'] }} di antaranya gratis dari promo.</p>
         </section>
 
@@ -78,7 +80,8 @@
         <section class="{{ $tile }}">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Transaksi per hari</h2>
             <p class="text-sm text-gray-600 dark:text-gray-400">Garis tegak = titik impas {{ L::TITIK_IMPAS_PER_HARI }} transaksi.</p>
-            <table class="w-full mt-4 text-sm">
+            <div class="overflow-x-auto">
+            <table class="w-full mt-4 text-sm min-w-[32rem]">
                 <thead class="text-left text-gray-600 dark:text-gray-400">
                     <tr>
                         <th class="py-2 font-medium">Tanggal</th>
@@ -105,6 +108,7 @@
                     @endforelse
                 </tbody>
             </table>
+            </div>
         </section>
     </div>
 </x-admin-layout>

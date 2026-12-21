@@ -15,17 +15,6 @@
                 </div>
             </div>
 
-            @if(session('success'))
-                <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300 px-4 py-3 rounded-lg">
-                    <div class="flex">
-                        <svg class="w-5 h-5 text-green-600 dark:text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        {{ session('success') }}
-                    </div>
-                </div>
-            @endif
-
             <!-- Statistics Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg border border-blue-200 dark:border-blue-800 hover:shadow-md transition-shadow">
@@ -223,7 +212,7 @@
                                             Edit
                                         </a>
                                         <form action="{{ route('menu.destroy', $menu) }}" method="POST" class="inline"
-                                              onsubmit="return confirm('Apakah Anda yakin ingin menghapus menu ini?')">
+                                              data-confirm="Apakah Anda yakin ingin menghapus menu ini?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="inline-flex items-center px-3 py-1 border border-transparent text-xs leading-4 font-medium rounded-md text-red-700 dark:text-red-300 bg-red-100 dark:bg-red-900/30 hover:bg-red-200 dark:hover:bg-red-900/50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition ease-in-out duration-150">
@@ -256,9 +245,9 @@
                 <!-- Pagination -->
                 @if($menus->hasPages())
                 <div class="mt-6 bg-white rounded-lg shadow-sm border border-gray-200">
-                    <div class="px-6 py-4 flex items-center justify-between">
+                    <div class="px-6 py-4 flex items-center justify-between flex-wrap gap-3">
                         <!-- Mobile Pagination -->
-                        <div class="flex-1 flex justify-between items-center sm:hidden">
+                        <div class="flex-1 flex justify-between items-center sm:hidden flex-wrap gap-3">
                             <div class="text-sm text-gray-700">
                                 <span class="font-medium">{{ $menus->currentPage() }}</span>
                                 dari

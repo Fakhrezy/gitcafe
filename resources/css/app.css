@@ -33,3 +33,15 @@ html {
 html.dark {
     color-scheme: dark;
 }
+
+[x-cloak] { display: none !important; }
+
+/* SweetAlert2 mengikuti tema gitcafe (terang/gelap). */
+.swal2-popup { background: rgb(var(--gc-surface)) !important; color: rgb(var(--gc-text)) !important; border-radius: 1.5rem !important; font-family: inherit; }
+.swal2-title, .swal2-html-container { color: rgb(var(--gc-text)) !important; }
+.swal2-popup.swal2-toast { border-radius: 1rem !important; box-shadow: 0 10px 30px rgb(0 0 0 / .25) !important; }
+.swal2-styled.swal2-confirm { background: rgb(var(--gc-accent)) !important; color: rgb(var(--gc-bg)) !important; border-radius: .75rem !important; font-weight: 600; }
+.swal2-styled.swal2-confirm.swal2-danger { background: #dc2626 !important; color: #fff !important; }
+.swal2-styled.swal2-cancel { background: transparent !important; color: rgb(var(--gc-text)) !important; border: 1px solid rgb(var(--gc-muted) / .4) !important; border-radius: .75rem !important; }
+.swal2-styled:focus-visible { box-shadow: 0 0 0 3px rgb(var(--gc-accent) / .5) !important; }
+.swal2-timer-progress-bar { background: rgb(var(--gc-accent)) !important; }

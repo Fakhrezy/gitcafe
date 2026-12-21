@@ -8,7 +8,7 @@
             <!-- Header -->
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
                 <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between flex-wrap gap-3">
                         <div>
                             <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Tambah Transaksi Baru</h2>
                             <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">Buat transaksi baru untuk pelanggan</p>
@@ -132,7 +132,7 @@
 
                     <!-- Total Transaksi -->
                     <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
-                        <div class="flex justify-between items-center">
+                        <div class="flex justify-between items-center flex-wrap gap-3">
                             <span class="text-lg font-medium text-gray-700 dark:text-gray-300">Total Transaksi:</span>
                             <span class="text-xl font-bold text-blue-600 dark:text-blue-400" x-text="formatCurrency(total)"></span>
                         </div>

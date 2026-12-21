@@ -30,7 +30,7 @@ class LaporanController extends Controller
 
         // ponytail: dihitung di PHP dari semua transaksi periode; cukup untuk satu kafe.
         // Pindah ke agregasi SQL kalau satu periode sudah puluhan ribu transaksi.
-        $transaksis = Transaksi::whereBetween('tanggal_transaksi', [$dari->toDateString(), $sampai->toDateString()])->get();
+        $transaksis = Transaksi::terbayar()->whereBetween('tanggal_transaksi', [$dari->toDateString(), $sampai->toDateString()])->get();
 
         return view('laporan.index', ['dari' => $dari, 'sampai' => $sampai] + self::ringkas($transaksis, $dari, $sampai));
     }

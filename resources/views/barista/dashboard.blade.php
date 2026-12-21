@@ -72,7 +72,7 @@
                 <!-- Antrian Orders -->
                 <div class="overflow-hidden bg-white shadow-xl dark:bg-gray-800 sm:rounded-lg">
                     <div class="p-6">
-                        <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
                             <h3 class="text-lg font-medium text-gray-900 dark:text-white">Antrian Pesanan</h3>
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400">
                                 {{ $antrianOrders->count() }} pesanan
@@ -81,10 +81,10 @@
                         <div class="space-y-3 overflow-y-auto max-h-96">
                             @forelse($antrianOrders as $order)
                                 <div class="p-4 transition-colors border border-gray-200 rounded-lg dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700">
-                                    <div class="flex items-center justify-between">
+                                    <div class="flex items-center justify-between flex-wrap gap-3">
                                         <div class="flex-1">
                                             <div class="flex items-center space-x-2">
-                                                <h4 class="font-medium text-gray-900 dark:text-white">{{ $order->kode_transaksi }}</h4>
+                                                <h4 class="font-medium text-gray-900 dark:text-white">{{ $order->kode_transaksi }}@if($order->meja) · {{ $order->meja }}@endif</h4>
                                                 <span class="inline-flex items-center px-2 py-1 text-xs font-medium text-yellow-800 bg-yellow-100 rounded-full dark:bg-yellow-900/30 dark:text-yellow-400">
                                                     Antri
                                                 </span>
@@ -128,7 +128,7 @@
                 <!-- Dalam Proses Orders -->
                 <div class="overflow-hidden bg-white shadow-xl dark:bg-gray-800 sm:rounded-lg">
                     <div class="p-6">
-                        <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
                             <h3 class="text-lg font-medium text-gray-900 dark:text-white">Sedang Diproses</h3>
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400">
                                 {{ $prosesOrders->count() }} pesanan
@@ -137,10 +137,10 @@
                         <div class="space-y-3 overflow-y-auto max-h-96">
                             @forelse($prosesOrders as $order)
                                 <div class="p-4 transition-colors border border-gray-200 rounded-lg dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700">
-                                    <div class="flex items-center justify-between">
+                                    <div class="flex items-center justify-between flex-wrap gap-3">
                                         <div class="flex-1">
                                             <div class="flex items-center space-x-2">
-                                                <h4 class="font-medium text-gray-900 dark:text-white">{{ $order->kode_transaksi }}</h4>
+                                                <h4 class="font-medium text-gray-900 dark:text-white">{{ $order->kode_transaksi }}@if($order->meja) · {{ $order->meja }}@endif</h4>
                                                 <span class="inline-flex items-center px-2 py-1 text-xs font-medium text-blue-800 bg-blue-100 rounded-full dark:bg-blue-900/30 dark:text-blue-400">
                                                     Proses
                                                 </span>
@@ -188,8 +188,6 @@
         </div>
     </div>
 
-    <!-- SweetAlert2 CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Custom SweetAlert2 Styles -->
     <style>
@@ -242,7 +240,7 @@
     <div id="orderModal" class="fixed inset-0 z-50 hidden w-full h-full overflow-y-auto bg-gray-600 bg-opacity-50">
         <div class="relative w-11/12 p-5 mx-auto bg-white border rounded-md shadow-lg top-20 md:w-1/2 lg:w-1/3 dark:bg-gray-800">
             <div class="mt-3">
-                <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
                     <h3 class="text-lg font-medium text-gray-900 dark:text-white">Detail Pesanan</h3>
                     <button onclick="closeModal()" class="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -262,7 +260,7 @@
         <div class="flex items-center justify-center min-h-screen p-4">
             <div class="relative w-full max-w-md mx-auto transition-all duration-300 transform scale-95 bg-white border rounded-lg shadow-2xl opacity-0 dark:bg-gray-800" id="recipeModalContent">
                 <div class="p-4">
-                    <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center justify-between mb-3 flex-wrap gap-3">
                         <div class="flex items-center space-x-2">
                             <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
@@ -446,7 +444,7 @@
                         <div class="space-y-3">
                             <h5 class="font-medium text-gray-900 dark:text-white">Item Pesanan:</h5>
                             ${order.pesanan.map(item => `
-                                <div class="flex items-center justify-between p-3 rounded bg-gray-50 dark:bg-gray-700">
+                                <div class="flex items-center justify-between p-3 rounded bg-gray-50 dark:bg-gray-700 flex-wrap gap-3">
                                     <div>
                                         <p class="font-medium text-gray-900 dark:text-white">${item.nama}</p>
                                         <p class="text-sm text-gray-600 dark:text-gray-400">Qty: ${item.quantity}</p>
@@ -456,7 +454,7 @@
                             `).join('')}
                         </div>
                         <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
-                            <div class="flex items-center justify-between">
+                            <div class="flex items-center justify-between flex-wrap gap-3">
                                 <span class="font-medium text-gray-900 dark:text-white">Total:</span>
                                 <span class="text-lg font-bold text-gray-900 dark:text-white">Rp${parseInt(order.total_harga).toLocaleString('id-ID')}</span>
                             </div>

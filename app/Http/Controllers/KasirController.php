@@ -17,7 +17,8 @@ class KasirController extends Controller
         $user = Auth::user();
 
         // Data untuk dashboard kasir
-        $totalTransaksiHari = Transaksi::whereDate('created_at', today())->count();
+        $totalTransaksiHari = Transaksi::terbayar()->whereDate('created_at', today())->count();
+        $menungguBayar = Transaksi::where('status', 'bayar')->oldest('id')->get();
         $totalPendapatanHari = Transaksi::whereDate('created_at', today())
             ->where('status', 'selesai')
             ->sum('total_transaksi');
@@ -37,6 +38,7 @@ class KasirController extends Controller
             'totalTransaksiHari',
             'totalPendapatanHari',
             'transaksiTerbaru',
+            'menungguBayar',
             'menuTersedia',
             'menuPerKategori',
             'promo'
@@ -214,16 +216,7 @@ class KasirController extends Controller
 
                 $hasil = Transaksi::hitung(array_values($cart), $opsi['mahasiswa'], Promo::aktif(), $opsi['tukar_stempel']);
 
-                $pesanan = array_map(fn ($item) => [
-                    'menu_id' => $item['id'],
-                    'slug' => $item['slug'],
-                    'nama' => $item['nama'],
-                    'kategori' => $item['kategori'],
-                    'harga' => $item['harga'],
-                    'jumlah' => (int) $item['jumlah'],
-                    'gratis' => $item['gratis'],
-                    'subtotal' => $item['harga'] * $item['jumlah'],
-                ], $hasil['items']);
+                $pesanan = Transaksi::pesananDariHitung($hasil);
 
                 $transaksi = Transaksi::create([
                     'tanggal_transaksi' => now(),
@@ -237,8 +230,8 @@ class KasirController extends Controller
                     'pelanggan_id' => $pelanggan?->id,
                     'stempel_didapat' => $pelanggan ? $hasil['stempel_didapat'] : 0,
                     'stempel_ditukar' => $pelanggan ? $hasil['stempel_ditukar'] : 0,
-                    // Pesanan yang isinya hanya layanan (photobooth) tidak perlu dibuat barista
-                    'status' => collect($pesanan)->every(fn ($i) => in_array($i['kategori'], Menu::KATEGORI_LAYANAN)) ? 'selesai' : 'antri',
+                    'metode_bayar' => 'tunai',
+                    'status' => Transaksi::statusSetelahBayar($pesanan),
                 ]);
 
                 if ($pelanggan) {
@@ -263,6 +256,23 @@ class KasirController extends Controller
             'total' => $transaksi->total_transaksi,
             'struk_url' => route('kasir.struk', $transaksi),
         ]);
+    }
+
+    /** Pesanan meja: kasir sudah melihat dana QRIS masuk, pesanan diteruskan ke barista. */
+    public function lunas(Transaksi $transaksi)
+    {
+        abort_unless($transaksi->status === 'bayar', 422, 'Pesanan ini tidak menunggu pembayaran.');
+        $transaksi->update(['status' => Transaksi::statusSetelahBayar($transaksi->pesanan)]);
+
+        return back()->with('success', "Pesanan {$transaksi->kode_transaksi} ({$transaksi->meja}) lunas, masuk antrian.");
+    }
+
+    public function batal(Transaksi $transaksi)
+    {
+        abort_unless($transaksi->status === 'bayar', 422, 'Pesanan ini tidak menunggu pembayaran.');
+        $transaksi->update(['status' => 'batal']);
+
+        return back()->with('success', "Pesanan {$transaksi->kode_transaksi} dibatalkan.");
     }
 
     /** Struk gaya terminal, siap dicetak. */

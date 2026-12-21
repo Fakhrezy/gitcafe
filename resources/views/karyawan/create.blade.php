@@ -7,7 +7,7 @@
         <div class="max-w-4xl mx-auto">
             <!-- Header -->
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 mb-6">
-                <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+                <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center flex-wrap gap-3">
                     <div>
                         <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Tambah Karyawan Baru</h2>
                         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Silakan isi form untuk menambahkan karyawan baru</p>

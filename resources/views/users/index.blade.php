@@ -6,7 +6,7 @@
     <div class="p-6">
         <div class="space-y-6">
             <!-- Header Section -->
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between flex-wrap gap-3">
                 <div>
                     <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Kelola User</h2>
                     <p class="text-gray-600 dark:text-gray-400">Manage user accounts and permissions</p>
@@ -21,28 +21,6 @@
             </div>
 
             <!-- Alert Messages -->
-            @if(session('success'))
-                <div class="px-4 py-3 text-green-700 border border-green-200 rounded-lg bg-green-50 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300">
-                    <div class="flex">
-                        <svg class="w-5 h-5 mr-2 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>{{ session('success') }}</span>
-                    </div>
-                </div>
-            @endif
-
-            @if(session('error'))
-                <div class="px-4 py-3 text-red-700 border border-red-200 rounded-lg bg-red-50 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300">
-                    <div class="flex">
-                        <svg class="w-5 h-5 mr-2 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>{{ session('error') }}</span>
-                    </div>
-                </div>
-            @endif
-
             <!-- Search & Filter Section -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
                 <div class="p-4">
@@ -180,13 +158,12 @@
                                                 </svg>
                                             </a>
                                             @if($user->id !== auth()->user()->id)
-                                                <form action="{{ route('users.destroy', $user) }}" method="POST" class="inline-block">
+                                                <form data-confirm="Apakah Anda yakin ingin menghapus user ini?" action="{{ route('users.destroy', $user) }}" method="POST" class="inline-block">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit"
                                                             class="text-red-600 transition-colors duration-200 dark:text-red-400 hover:text-red-900 dark:hover:text-red-300"
-                                                            title="Delete"
-                                                            onclick="return confirm('Apakah Anda yakin ingin menghapus user ini?')">
+                                                            title="Delete">
                                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                                                         </svg>
@@ -236,7 +213,7 @@
                 <!-- Pagination -->
                 @if($users->hasPages())
                     <div class="px-6 py-3 border-t border-gray-200 dark:border-gray-700">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between flex-wrap gap-3">
                             <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
                                 Menampilkan {{ $users->firstItem() }} sampai {{ $users->lastItem() }} dari {{ $users->total() }} user
                             </div>

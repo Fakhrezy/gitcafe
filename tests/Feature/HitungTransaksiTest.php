@@ -6,7 +6,7 @@ use App\Models\Transaksi;
 // Aturan diskon gitcafe (product.md §6): diskon persen tidak ditumpuk, ambil yang terbesar.
 $item = fn (string $slug, string $kategori, int $harga, int $jumlah = 1) => compact('slug', 'kategori', 'harga', 'jumlah');
 
-beforeEach(fn () => $this->promo = new Promo(['nama' => 'v1.0 Release', 'persen' => 30]));
+beforeEach(fn () => $this->promo = new Promo(['nama' => 'v1.0 Release', 'persen' => 30, 'beli_slug' => 'paket-deploy', 'gratis_slug' => 'photobooth']));
 
 test('tanpa diskon', function () use ($item) {
     $h = Transaksi::hitung([$item('hello-world', 'espresso', 18000, 2), $item('snippet', 'gorengan', 2500, 3)]);
@@ -51,3 +51,36 @@ test('tukar stempel: minuman termahal gratis dan tidak dapat stempel', function 
 test('tukar stempel tanpa minuman ditolak', function () use ($item) {
     Transaksi::hitung([$item('snippet', 'gorengan', 2500)], tukarStempel: true);
 })->throws(InvalidArgumentException::class);
+
+test('promo menu tertentu: diskon hanya untuk menu yang dipilih', function () use ($item) {
+    $promo = new Promo(['nama' => 'Kue Jumat', 'persen' => 20, 'menu_diskon' => ['lorem-ipsum-cheesecake']]);
+    $h = Transaksi::hitung([$item('lorem-ipsum-cheesecake', 'kue', 25000, 2), $item('hello-world', 'espresso', 18000)], promo: $promo);
+
+    // 20% dari 50.000 (kue saja) = 10.000; kopi tetap harga normal
+    expect($h)->toMatchArray(['subtotal' => 68000, 'diskon_nominal' => 10000, 'total' => 58000, 'diskon_persen' => 20]);
+});
+
+test('promo menu tertentu vs mahasiswa: pakai potongan yang lebih besar', function () use ($item) {
+    $promo = new Promo(['nama' => 'Gorengan', 'persen' => 20, 'menu_diskon' => ['snippet']]);
+    // promo: 20% x 5.000 = 1.000; mahasiswa: 10% x 41.000 = 4.100 -> mahasiswa menang
+    $h = Transaksi::hitung([$item('snippet', 'gorengan', 2500, 2), $item('hello-world', 'espresso', 18000, 2)], mahasiswa: true, promo: $promo);
+
+    expect($h)->toMatchArray(['diskon_persen' => 10, 'diskon_nominal' => 4100])
+        ->and($h['diskon_jenis'])->toBe('Diskon mahasiswa 10%');
+});
+
+test('beli 1 gratis 1 menu yang sama, tanpa diskon persen', function () use ($item) {
+    $promo = new Promo(['nama' => 'BOGO', 'persen' => 0, 'beli_slug' => 'hello-world', 'gratis_slug' => 'hello-world']);
+    $h = Transaksi::hitung([$item('hello-world', 'espresso', 18000, 3)], promo: $promo);
+
+    // 3 porsi: 1 gratis
+    expect($h)->toMatchArray(['subtotal' => 54000, 'diskon_nominal' => 18000, 'total' => 36000, 'diskon_persen' => 0])
+        ->and($h['items'][0]['gratis'])->toBe(1);
+});
+
+test('beli X gratis Y: menu gratis dibatasi jumlah menu yang dibeli', function () use ($item) {
+    $promo = new Promo(['nama' => 'Kopi + gorengan', 'persen' => 0, 'beli_slug' => 'hello-world', 'gratis_slug' => 'snippet']);
+    $h = Transaksi::hitung([$item('hello-world', 'espresso', 18000, 1), $item('snippet', 'gorengan', 2500, 3)], promo: $promo);
+
+    expect($h['items'][1]['gratis'])->toBe(1)->and($h['total'])->toBe(18000 + 2 * 2500);
+});

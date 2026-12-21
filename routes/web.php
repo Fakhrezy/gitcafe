@@ -17,6 +17,13 @@ Route::get('/', function () {
 
 Route::get('/daftar-menu', fn () => view('menu-publik', ['menuPerKategori' => \App\Models\Menu::perKategori()]))->name('menu.publik');
 
+// Pesan dari meja (QR per meja, bayar QRIS). URL bertanda tangan dari halaman admin "QR Meja".
+Route::middleware('signed')->group(function () {
+    Route::get('/meja/{meja}', [\App\Http\Controllers\PesanMejaController::class, 'show'])->name('pesan.show');
+    Route::post('/meja/{meja}', [\App\Http\Controllers\PesanMejaController::class, 'store'])->middleware('throttle:10,1')->name('pesan.store');
+    Route::get('/pesanan/{transaksi:kode_transaksi}', [\App\Http\Controllers\PesanMejaController::class, 'status'])->name('pesan.status');
+});
+
 Route::get('/dashboard', function () {
     /** @var \App\Models\User $user */
     $user = Auth::user();
@@ -74,9 +81,13 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     // Route untuk mengelola transaksi
     Route::resource('transaksi', \App\Http\Controllers\TransaksiController::class);
-    Route::resource('promo', \App\Http\Controllers\PromoController::class)->only(['index', 'edit', 'update']);
+    Route::resource('promo', \App\Http\Controllers\PromoController::class)->except('show');
     Route::resource('acara', \App\Http\Controllers\AcaraController::class)->except('show');
     Route::get('/laporan', [\App\Http\Controllers\LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('/admin/meja-qr', [\App\Http\Controllers\PesanMejaController::class, 'qr'])->name('meja.qr');
+    Route::get('/admin/meja-qr/cetak/{meja?}', [\App\Http\Controllers\PesanMejaController::class, 'cetak'])->name('meja.cetak');
+    Route::post('/admin/meja',[\App\Http\Controllers\PesanMejaController::class, 'simpanMeja'])->name('meja.store');
+    Route::delete('/admin/meja/{meja}', [\App\Http\Controllers\PesanMejaController::class, 'hapusMeja'])->name('meja.destroy');
 
     // Route untuk kelola gaji berdasarkan posisi
     Route::resource('gaji', \App\Http\Controllers\GajiController::class);
@@ -96,6 +107,8 @@ Route::middleware(['auth', 'role:kasir'])->group(function () {
     Route::post('/kasir/hitung', [\App\Http\Controllers\KasirController::class, 'hitung'])->name('kasir.hitung');
     Route::get('/kasir/pelanggan', [\App\Http\Controllers\KasirController::class, 'pelanggan'])->name('kasir.pelanggan');
     Route::get('/kasir/struk/{transaksi}', [\App\Http\Controllers\KasirController::class, 'struk'])->name('kasir.struk');
+    Route::post('/kasir/meja/{transaksi}/lunas', [\App\Http\Controllers\KasirController::class, 'lunas'])->name('kasir.meja.lunas');
+    Route::post('/kasir/meja/{transaksi}/batal', [\App\Http\Controllers\KasirController::class, 'batal'])->name('kasir.meja.batal');
 });
 
 // Barista - Sistem antrian dan pembuatan pesanan

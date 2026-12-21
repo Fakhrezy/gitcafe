@@ -8,7 +8,7 @@
             <!-- Header Section -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
                 <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between flex-wrap gap-3">
                         <div>
                             <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Detail Data Gaji</h2>
                             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Informasi lengkap struktur gaji untuk posisi {{ ucfirst($gaji->posisi) }}</p>
@@ -202,11 +202,11 @@
                             <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Statistik</h3>
                         </div>
                         <div class="p-6 space-y-4">
-                            <div class="flex justify-between">
+                            <div class="flex justify-between flex-wrap gap-3">
                                 <span class="text-sm text-gray-600 dark:text-gray-400">Jumlah Karyawan:</span>
                                 <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ $gaji->karyawans->count() }} orang</span>
                             </div>
-                            <div class="flex justify-between">
+                            <div class="flex justify-between flex-wrap gap-3">
                                 <span class="text-sm text-gray-600 dark:text-gray-400">Karyawan Aktif:</span>
                                 <span class="text-sm font-medium text-gray-900 dark:text-gray-100">
                                     {{ $gaji->karyawans->where('status', 'aktif')->count() }} orang
@@ -214,7 +214,7 @@
                             </div>
                             @if($gaji->karyawans->count() > 0)
                                 <div class="pt-4 border-t border-gray-200 dark:border-gray-600">
-                                    <div class="flex justify-between">
+                                    <div class="flex justify-between flex-wrap gap-3">
                                         <span class="text-sm text-gray-600 dark:text-gray-400">Total Pengeluaran Gaji:</span>
                                         <span class="text-sm font-medium text-blue-600 dark:text-blue-400">
                                             {{ rupiah($gaji->total_gaji * $gaji->karyawans->where('status', 'aktif')->count()) }}
@@ -238,12 +238,11 @@
                                 </svg>
                                 Edit Gaji
                             </a>
-                            <form action="{{ route('gaji.destroy', $gaji) }}" method="POST" class="w-full">
+                            <form data-confirm="Apakah Anda yakin ingin menghapus data gaji untuk posisi {{ $gaji->posisi }}? Data yang terhapus tidak dapat dikembalikan." action="{{ route('gaji.destroy', $gaji) }}" method="POST" class="w-full">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit"
-                                        class="w-full inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-red-700 transition-colors duration-200 bg-red-100 border border-red-300 rounded-lg hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 dark:bg-red-900/20 dark:text-red-400 dark:border-red-800 dark:hover:bg-red-900/40"
-                                        onclick="return confirm('Apakah Anda yakin ingin menghapus data gaji untuk posisi {{ $gaji->posisi }}? Data yang terhapus tidak dapat dikembalikan.')">
+                                        class="w-full inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-red-700 transition-colors duration-200 bg-red-100 border border-red-300 rounded-lg hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 dark:bg-red-900/20 dark:text-red-400 dark:border-red-800 dark:hover:bg-red-900/40">
                                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                                     </svg>

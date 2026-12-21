@@ -23,6 +23,8 @@ class Transaksi extends Model
         'pelanggan_id',
         'stempel_didapat',
         'stempel_ditukar',
+        'meja',
+        'metode_bayar',
         'status',
         'barista_id',
         'started_at',
@@ -130,6 +132,33 @@ class Transaksi extends Model
         return $query->whereDate('tanggal_transaksi', $tanggal);
     }
 
+    /** Transaksi yang benar-benar terjadi: bukan pesanan meja yang belum dibayar atau dibatalkan. */
+    public function scopeTerbayar($query)
+    {
+        return $query->whereNotIn('status', ['bayar', 'batal']);
+    }
+
+    /** Baris pesanan yang disimpan, dari hasil hitung(). */
+    public static function pesananDariHitung(array $hasil): array
+    {
+        return array_map(fn ($item) => [
+            'menu_id' => $item['id'],
+            'slug' => $item['slug'],
+            'nama' => $item['nama'],
+            'kategori' => $item['kategori'],
+            'harga' => $item['harga'],
+            'jumlah' => (int) $item['jumlah'],
+            'gratis' => $item['gratis'],
+            'subtotal' => $item['harga'] * $item['jumlah'],
+        ], $hasil['items']);
+    }
+
+    /** Status setelah lunas: pesanan yang isinya hanya layanan (photobooth) tidak perlu dibuat barista. */
+    public static function statusSetelahBayar(array $pesanan): string
+    {
+        return collect($pesanan)->every(fn ($i) => in_array($i['kategori'], Menu::KATEGORI_LAYANAN)) ? 'selesai' : 'antri';
+    }
+
     public function pelanggan()
     {
         return $this->belongsTo(Pelanggan::class);
@@ -138,9 +167,9 @@ class Transaksi extends Model
     /**
      * Hitung total satu pesanan (product.md §6). Dipakai untuk pratinjau di kasir dan saat checkout.
      *
-     * Urutan: (1) item gratis dipotong dulu: photobooth gratis per paket Deploy selama promo, dan
-     * 1 minuman termahal bila pelanggan menukar stempel; (2) satu diskon persen, yang terbesar antara
-     * diskon mahasiswa dan promo (tidak ditumpuk).
+     * Urutan: (1) item gratis dipotong dulu: "beli X gratis Y" dari promo aktif, dan 1 minuman
+     * termahal bila pelanggan menukar stempel; (2) satu diskon persen, yang potongannya terbesar antara
+     * diskon mahasiswa (semua menu) dan promo (semua menu atau menu tertentu); tidak ditumpuk.
      *
      * @param  array<int, array{slug?: string, kategori?: string, harga: int, jumlah: int}>  $items
      */
@@ -152,14 +181,18 @@ class Transaksi extends Model
         $potonganItem = 0;
         $catatan = [];
 
-        if ($promo) {
-            $deploy = $qty(fn ($i) => $i['slug'] === 'paket-deploy');
+        // Beli X gratis Y: tiap 1 menu syarat memberi 1 menu hadiah yang ada di keranjang.
+        // Kalau X dan Y menu yang sama, artinya beli 1 gratis 1 (tiap 2 porsi, 1 gratis).
+        if ($promo?->beli_slug && $promo->gratis_slug) {
+            $beli = $qty(fn ($i) => $i['slug'] === $promo->beli_slug);
+            $jatah = $promo->beli_slug === $promo->gratis_slug ? intdiv($beli, 2) : $beli;
             foreach ($items as $k => $i) {
-                if ($i['slug'] === 'photobooth' && $deploy > 0) {
-                    $gratis = min((int) $i['jumlah'], $deploy);
+                if ($jatah > 0 && $i['slug'] === $promo->gratis_slug) {
+                    $gratis = min((int) $i['jumlah'] - $i['gratis'], $jatah);
+                    $jatah -= $gratis;
                     $items[$k]['gratis'] += $gratis;
                     $potonganItem += $gratis * (int) $i['harga'];
-                    $catatan[] = "{$gratis} photobooth gratis ({$promo->nama})";
+                    $catatan[] = "{$gratis} " . ($i['nama'] ?? $i['slug']) . " gratis ({$promo->nama})";
                 }
             }
         }
@@ -176,11 +209,16 @@ class Transaksi extends Model
             $catatan[] = '1 minuman gratis (commit history)';
         }
 
+        // Satu diskon persen, yang potongannya terbesar: mahasiswa 10% dari semua menu, atau promo
+        // dari menu yang kena promo saja. Dihitung dari nilai setelah item gratis.
         $dasar = $subtotal - $potonganItem;
-        $kandidat = array_filter([['Diskon mahasiswa', $mahasiswa ? 10 : 0], [$promo ? "Promo {$promo->nama}" : null, $promo?->persen ?? 0]], fn ($d) => $d[1] > 0);
-        usort($kandidat, fn ($a, $b) => $b[1] <=> $a[1]);
-        [$jenis, $persen] = $kandidat[0] ?? [null, 0];
-        $potonganPersen = intdiv($dasar * $persen, 100);
+        $nilai = fn (callable $cocok) => array_sum(array_map(fn ($i) => $cocok($i) ? (int) $i['harga'] * ((int) $i['jumlah'] - $i['gratis']) : 0, $items));
+        $kandidat = array_filter([
+            ['Diskon mahasiswa', $mahasiswa ? 10 : 0, intdiv($dasar * 10, 100)],
+            [$promo ? "Promo {$promo->nama}" : null, $promo?->persen ?? 0, $promo ? intdiv($nilai(fn ($i) => $promo->kenaDiskon($i['slug'])) * $promo->persen, 100) : 0],
+        ], fn ($d) => $d[1] > 0 && $d[2] > 0);
+        usort($kandidat, fn ($a, $b) => $b[2] <=> $a[2]);
+        [$jenis, $persen, $potonganPersen] = $kandidat[0] ?? [null, 0, 0];
         if ($jenis) {
             $catatan[] = "{$jenis} {$persen}%";
         }

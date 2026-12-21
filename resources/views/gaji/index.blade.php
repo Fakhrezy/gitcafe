@@ -8,7 +8,7 @@
             <!-- Header Section -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
                 <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between flex-wrap gap-3">
                         <div>
                             <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Data Gaji</h2>
                             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Kelola struktur gaji berdasarkan posisi karyawan</p>
@@ -23,28 +23,6 @@
                     </div>
                 </div>
             </div>
-
-            @if(session('success'))
-                <div class="px-4 py-3 text-green-700 border border-green-200 rounded-lg bg-green-50 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300">
-                    <div class="flex">
-                        <svg class="w-5 h-5 mr-2 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        {{ session('success') }}
-                    </div>
-                </div>
-            @endif
-
-            @if(session('error'))
-                <div class="px-4 py-3 text-red-700 border border-red-200 rounded-lg bg-red-50 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300">
-                    <div class="flex">
-                        <svg class="w-5 h-5 mr-2 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        {{ session('error') }}
-                    </div>
-                </div>
-            @endif
 
             <!-- Statistics Cards -->
             <div class="grid grid-cols-1 gap-6 md:grid-cols-4">
@@ -229,13 +207,12 @@
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                                                 </svg>
                                             </a>
-                                            <form action="{{ route('gaji.destroy', $gaji) }}" method="POST" class="inline-block">
+                                            <form data-confirm="Apakah Anda yakin ingin menghapus data gaji untuk posisi {{ $gaji->posisi }}?" action="{{ route('gaji.destroy', $gaji) }}" method="POST" class="inline-block">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit"
                                                         class="inline-flex items-center px-2 py-1 text-xs font-medium text-red-600 transition-colors duration-200 bg-red-100 rounded hover:bg-red-200 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/40"
-                                                        title="Hapus"
-                                                        onclick="return confirm('Apakah Anda yakin ingin menghapus data gaji untuk posisi {{ $gaji->posisi }}?')">
+                                                        title="Hapus">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                                                     </svg>
@@ -278,8 +255,6 @@
         </div>
     </div>
 
-    <!-- SweetAlert2 CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Custom SweetAlert2 Styles for Dark Mode -->
     <style>
@@ -296,41 +271,4 @@
         }
     </style>
 
-    <!-- SweetAlert2 Auto-show -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Theme detection
-            const isDarkMode = document.documentElement.classList.contains('dark') ||
-                              localStorage.getItem('darkMode') === 'true' ||
-                              (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-            // Success message
-            @if(session('success'))
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Berhasil!',
-                    text: @json(session('success')),
-                    background: isDarkMode ? '#1f2937' : '#ffffff',
-                    color: isDarkMode ? '#f9fafb' : '#1f2937',
-                    customClass: isDarkMode ? 'dark-popup' : '',
-                    confirmButtonColor: '#10b981',
-                    timer: 3000,
-                    timerProgressBar: true
-                });
-            @endif
-
-            // Error message
-            @if(session('error'))
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error!',
-                    text: @json(session('error')),
-                    background: isDarkMode ? '#1f2937' : '#ffffff',
-                    color: isDarkMode ? '#f9fafb' : '#1f2937',
-                    customClass: isDarkMode ? 'dark-popup' : '',
-                    confirmButtonColor: '#ef4444'
-                });
-            @endif
-        });
-    </script>
 </x-admin-layout>

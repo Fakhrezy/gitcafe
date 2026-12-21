@@ -10,7 +10,7 @@
             <!-- Welcome Section -->
             <div class="mb-6 overflow-hidden bg-white shadow-sm dark:bg-gray-800 sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between flex-wrap gap-3">
                         <div>
                             <h3 class="mb-2 text-2xl font-bold">Selamat Datang, {{ Auth::user()->name }}!</h3>
                             <p class="text-gray-600 dark:text-gray-400">
@@ -27,28 +27,6 @@
             </div>
 
             <!-- Success/Error Messages -->
-            @if(session('success'))
-                <div class="px-4 py-3 mb-6 text-green-700 bg-green-100 border border-green-400 rounded">
-                    <div class="flex">
-                        <svg class="flex-shrink-0 w-5 h-5 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>{{ session('success') }}</span>
-                    </div>
-                </div>
-            @endif
-
-            @if(session('error'))
-                <div class="px-4 py-3 mb-6 text-red-700 bg-red-100 border border-red-400 rounded">
-                    <div class="flex">
-                        <svg class="flex-shrink-0 w-5 h-5 mr-2 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>{{ session('error') }}</span>
-                    </div>
-                </div>
-            @endif
-
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <!-- Absensi Form -->
                 <div class="lg:col-span-2">
@@ -124,16 +102,16 @@
                         <div class="p-6">
                             <h3 class="mb-4 text-lg font-semibold text-gray-900 dark:text-gray-100">Statistik Bulan Ini</h3>
                             <div class="space-y-3">
-                                <div class="flex justify-between">
+                                <div class="flex justify-between flex-wrap gap-3">
                                     <span class="text-gray-600 dark:text-gray-400">Total Kehadiran:</span>
                                     <span class="font-semibold text-green-600">{{ $statistik['total_hadir'] }} hari</span>
                                 </div>
-                                <div class="flex justify-between">
+                                <div class="flex justify-between flex-wrap gap-3">
                                     <span class="text-gray-600 dark:text-gray-400">Tidak Hadir:</span>
                                     <span class="font-semibold text-red-600">{{ $statistik['total_tidak_hadir'] }} hari</span>
                                 </div>
                                 <hr class="border-gray-200 dark:border-gray-700">
-                                <div class="flex justify-between">
+                                <div class="flex justify-between flex-wrap gap-3">
                                     <span class="text-gray-600 dark:text-gray-400">Persentase Hadir:</span>
                                     <span class="font-semibold text-blue-600">{{ $statistik['persentase_hadir'] }}%</span>
                                 </div>

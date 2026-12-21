@@ -8,7 +8,7 @@
             <!-- Header -->
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
                 <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between flex-wrap gap-3">
                         <div>
                             <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Detail Transaksi</h2>
                             <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">{{ $transaksi->kode_transaksi }}</p>
@@ -156,7 +156,7 @@
             <!-- Action Section -->
             @if($transaksi->status == 'antri')
                 <div class="bg-yellow-50 dark:bg-yellow-900/30 border border-yellow-200 dark:border-yellow-700 rounded-lg p-4">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between flex-wrap gap-3">
                         <div class="flex items-center">
                             <svg class="w-5 h-5 text-yellow-600 dark:text-yellow-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -209,7 +209,7 @@
                         Cetak Struk
                     </button>
 
-                    <form action="{{ route('transaksi.destroy', $transaksi) }}" method="POST" class="inline-block" onsubmit="return confirm('Yakin ingin menghapus transaksi ini? Aksi ini tidak dapat dibatalkan.')">
+                    <form action="{{ route('transaksi.destroy', $transaksi) }}" method="POST" class="inline-block" data-confirm="Yakin ingin menghapus transaksi ini? Aksi ini tidak dapat dibatalkan.">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="inline-flex items-center px-4 py-2 bg-red-600 dark:bg-red-600 border border-transparent rounded-lg font-medium text-sm text-white hover:bg-red-700 dark:hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">

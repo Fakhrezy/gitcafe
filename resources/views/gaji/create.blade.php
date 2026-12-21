@@ -8,7 +8,7 @@
             <!-- Header Section -->
             <div class="bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
                 <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between flex-wrap gap-3">
                         <div>
                             <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Tambah Data Gaji</h2>
                             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Buat struktur gaji baru untuk posisi karyawan</p>
@@ -84,12 +84,12 @@
                         <div class="p-4 border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
                             <h3 class="mb-3 text-lg font-medium text-gray-800 dark:text-gray-100">Preview Gaji</h3>
                             <div class="space-y-2 text-sm">
-                                <div class="flex justify-between">
+                                <div class="flex justify-between flex-wrap gap-3">
                                     <span>Gaji Pokok:</span>
                                     <span id="preview-gaji-pokok" class="font-medium">Rp0</span>
                                 </div>
                                 <div class="pt-2 border-t border-gray-300 dark:border-gray-600">
-                                    <div class="flex justify-between text-base font-semibold">
+                                    <div class="flex justify-between text-base font-semibold flex-wrap gap-3">
                                         <span>Total Gaji:</span>
                                         <span id="preview-total" class="text-blue-600 dark:text-blue-400">Rp0</span>
                                     </div>

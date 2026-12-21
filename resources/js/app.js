@@ -1,4 +1,5 @@
 import './bootstrap';
+import './swal';
 
 import Alpine from 'alpinejs';
 

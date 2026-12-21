@@ -7,7 +7,7 @@
         <div class="max-w-2xl mx-auto">
             <div class="bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
                 <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between flex-wrap gap-3">
                         <div>
                             <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Detail Menu</h3>
                             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Informasi lengkap menu {{ $menu->nama_lengkap }}</p>
@@ -123,7 +123,7 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="flex items-center justify-between px-6 py-4 border-t border-gray-200 bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
+                <div class="flex items-center justify-between px-6 py-4 border-t border-gray-200 bg-gray-50 dark:bg-gray-700 dark:border-gray-600 flex-wrap gap-3">
                     <a href="{{ route('menu.index') }}"
                         class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 transition duration-150 ease-in-out bg-white border border-gray-300 rounded-lg dark:border-gray-600 dark:text-gray-300 dark:bg-gray-600 hover:bg-gray-50 dark:hover:bg-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -133,7 +133,7 @@
                     </a>
 
                     <form action="{{ route('menu.destroy', $menu) }}" method="POST" class="inline"
-                          onsubmit="return confirm('Apakah Anda yakin ingin menghapus menu ini?')">
+                          data-confirm="Apakah Anda yakin ingin menghapus menu ini?">
                         @csrf
                         @method('DELETE')
                         <button type="submit"

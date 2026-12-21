@@ -31,17 +31,6 @@
                 </div>
             </div>
 
-            @if(session('success'))
-                <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300 px-4 py-3 rounded-lg">
-                    <div class="flex items-center">
-                        <svg class="w-5 h-5 text-green-600 dark:text-green-400 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>{{ session('success') }}</span>
-                    </div>
-                </div>
-            @endif
-
             <!-- Statistics Cards -->
             <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
                 <div class="bg-gradient-to-r from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-4 rounded-lg border border-blue-200 dark:border-blue-800 hover:shadow-md transition-all duration-200">
@@ -294,7 +283,7 @@
                                             <span class="hidden sm:ml-1 sm:inline">Edit</span>
                                         </a>
                                         <form action="{{ route('kehadiran.destroy', $kehadiran) }}" method="POST" class="inline"
-                                              onsubmit="return confirm('Apakah Anda yakin ingin menghapus data kehadiran ini?')">
+                                              data-confirm="Apakah Anda yakin ingin menghapus data kehadiran ini?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
@@ -349,9 +338,9 @@
                 <!-- Pagination -->
                 @if($kehadirans->hasPages())
                 <div class="mt-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-                    <div class="px-6 py-4 flex items-center justify-between">
+                    <div class="px-6 py-4 flex items-center justify-between flex-wrap gap-3">
                         <!-- Mobile Pagination -->
-                        <div class="flex-1 flex justify-between items-center sm:hidden">
+                        <div class="flex-1 flex justify-between items-center sm:hidden flex-wrap gap-3">
                             <div class="text-sm text-gray-700 dark:text-gray-300">
                                 <span class="font-medium">{{ $kehadirans->currentPage() }}</span>
                                 dari
