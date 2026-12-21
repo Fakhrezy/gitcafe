@@ -61,3 +61,15 @@ test('kasir tidak bisa mengelola promo', function () {
     $this->actingAs($kasir)->post('/promo', ['nama' => 'X', 'persen' => 50])->assertForbidden();
     $this->actingAs($kasir)->delete("/promo/{$this->promo->id}")->assertForbidden();
 });
+
+test('halaman depan menampilkan promo yang sedang berlaku, bukan yang sudah lewat', function () {
+    $this->seed(\Database\Seeders\MenuSeeder::class);
+    $this->get('/')->assertOk()->assertDontSee('Promo berlangsung')->assertDontSee('id="agenda"', false);
+
+    Promo::create(['nama' => 'Promo Lama', 'persen' => 50, 'mulai' => now()->subMonth(), 'selesai' => now()->subWeek()]);
+    $this->promo->update(['mulai' => now()->subDay(), 'selesai' => now()->addDays(6)]);
+
+    $this->get('/')->assertOk()
+        ->assertSeeInOrder(['Promo berlangsung', 'v1.0 Release', 'Diskon 30% semua menu + beli Deploy gratis git snapshot'])
+        ->assertDontSee('Promo Lama');
+});

@@ -14,7 +14,7 @@ test('acara dari admin tampil di halaman depan, yang sudah lewat tidak', functio
     Acara::create(['jenis' => 'ngoding-bareng', 'judul' => 'Acara lama', 'mulai' => now()->subWeek()]);
 
     $this->get('/')->assertOk()
-        ->assertSee('design critique night: Review UI tugas akhir')
+        ->assertSeeInOrder(['Agenda', 'design critique night', 'Review UI tugas akhir'])
         ->assertDontSee('Acara lama');
 });
 

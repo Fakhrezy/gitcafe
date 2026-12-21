@@ -11,7 +11,9 @@ Route::get('/', function () {
     return view('welcome', [
         'menuPerKategori' => \App\Models\Menu::perKategori(),
         'buka' => $jam >= '10:00' && $jam < '23:00',
-        'acaras' => \App\Models\Acara::mendatang()->take(3)->get(),
+        'acaras' => \App\Models\Acara::mendatang()->take(4)->get(),
+        // Hanya promo yang benar-benar dipakai kasir dan pesan meja (Promo::aktif), supaya yang dijanjikan sama dengan yang dihitung.
+        'promo' => \App\Models\Promo::aktif(),
     ]);
 })->name('home');
 

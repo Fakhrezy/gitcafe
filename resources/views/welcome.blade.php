@@ -65,6 +65,49 @@
             </div>
         </section>
 
+        {{-- Agenda & promo dari admin --}}
+        @if($promo || $acaras->isNotEmpty())
+        <section id="agenda" class="scroll-mt-6 border-t border-gc-muted/15">
+            <div class="mx-auto max-w-6xl px-6 py-20">
+                <p class="font-mono text-sm text-gc-code">$ git log --upcoming</p>
+                <h2 class="mt-3 text-4xl font-bold tracking-wordmark">Agenda &amp; promo</h2>
+
+                <div class="mt-10 grid gap-6 {{ $promo && $acaras->isNotEmpty() ? 'lg:grid-cols-[1fr_1.4fr]' : '' }}">
+                    @if($promo)
+                        <article class="flex flex-col rounded-[1.75rem] bg-gc-accent p-7 text-gc-bg sm:p-8">
+                            <p class="font-mono text-sm font-semibold uppercase tracking-wide opacity-80">Promo berlangsung</p>
+                            <h3 class="mt-3 text-3xl font-bold tracking-wordmark">{{ $promo->nama }}</h3>
+                            <p class="mt-3 text-lg leading-relaxed">{{ ucfirst($promo->deskripsi) }}.</p>
+                            <p class="mt-auto pt-6 font-mono text-sm opacity-80">
+                                Berlaku sampai {{ $promo->selesai->translatedFormat('l, d F Y') }}
+                            </p>
+                        </article>
+                    @endif
+
+                    @if($acaras->isNotEmpty())
+                        <ol class="divide-y divide-gc-muted/15 self-start rounded-[1.75rem] bg-gc-surface px-7 sm:px-8">
+                            @foreach($acaras as $acara)
+                                <li class="grid gap-x-6 gap-y-1 py-6 sm:grid-cols-[8.5rem_1fr]">
+                                    <time datetime="{{ $acara->mulai->toIso8601String() }}" class="font-mono text-sm leading-6 text-gc-accent">
+                                        {{ $acara->mulai->translatedFormat('D, d M') }}<br class="hidden sm:block">
+                                        <span class="text-gc-muted">{{ $acara->mulai->format('H.i') }} WIB</span>
+                                    </time>
+                                    <div>
+                                        <p class="font-mono text-xs uppercase tracking-wide text-gc-code">{{ $acara->jenis_label }}</p>
+                                        <h3 class="mt-1 text-lg font-bold">{{ $acara->judul }}</h3>
+                                        @if($acara->deskripsi)
+                                            <p class="mt-1 leading-relaxed text-gc-muted">{{ $acara->deskripsi }}</p>
+                                        @endif
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ol>
+                    @endif
+                </div>
+            </div>
+        </section>
+        @endif
+
         {{-- Menu sebagai kode --}}
         <section id="menu" class="scroll-mt-6 border-t border-gc-muted/15">
             <div class="mx-auto max-w-6xl px-6 py-20">
@@ -145,22 +188,11 @@
                         <span class="leading-relaxed">Tunjukkan KTM, dapat diskon 10%.</span>
                     </li>
                     <li class="grid gap-2 py-6 sm:grid-cols-[16rem_1fr]">
-                        <span class="font-mono text-gc-code">v1.0 Release</span>
-                        <span class="leading-relaxed">Promo pembukaan: diskon 30% selama seminggu, plus 1 sesi photobooth gratis tiap beli paket Deploy.</span>
-                    </li>
-                    <li class="grid gap-2 py-6 sm:grid-cols-[16rem_1fr]">
                         <span class="font-mono text-gc-code">jumat malam</span>
                         <div>
                             <p class="leading-relaxed">Ngoding bareng dan design critique night, gantian tiap Jumat.</p>
                             @if($acaras->isNotEmpty())
-                                <ul class="mt-3 space-y-1 text-gc-muted">
-                                    @foreach($acaras as $acara)
-                                        <li>
-                                            <time datetime="{{ $acara->mulai->toIso8601String() }}" class="font-mono text-gc-text">{{ $acara->mulai->translatedFormat('D, d M · H.i') }}</time>
-                                            {{ $acara->jenis_label }}: {{ $acara->judul }}
-                                        </li>
-                                    @endforeach
-                                </ul>
+                                <a href="#agenda" class="mt-2 inline-block font-mono text-sm text-gc-accent underline-offset-4 hover:underline">Lihat jadwal terdekat</a>
                             @endif
                         </div>
                     </li>
