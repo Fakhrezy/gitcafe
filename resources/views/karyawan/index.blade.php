@@ -251,11 +251,11 @@
 
                 <!-- Pagination -->
                 @if($karyawan->hasPages())
-                <div class="mt-6 bg-white border border-gray-200 rounded-lg shadow-sm">
+                <div class="mt-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
                     <div class="flex items-center justify-between px-6 py-4 flex-wrap gap-3">
                         <!-- Mobile Pagination -->
                         <div class="flex items-center justify-between flex-1 sm:hidden flex-wrap gap-3">
-                            <div class="text-sm text-gray-700">
+                            <div class="text-sm text-gray-700 dark:text-gray-300">
                                 <span class="font-medium">{{ $karyawan->currentPage() }}</span>
                                 dari
                                 <span class="font-medium">{{ $karyawan->lastPage() }}</span>
@@ -263,15 +263,15 @@
                             </div>
                             <div class="flex space-x-1">
                                 @if ($karyawan->onFirstPage())
-                                    <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed">&lt;</span>
+                                    <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed dark:border-gray-600">&lt;</span>
                                 @else
-                                    <a href="{{ $karyawan->previousPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-md hover:bg-gray-50">&lt;</a>
+                                    <a href="{{ $karyawan->previousPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-md hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">&lt;</a>
                                 @endif
 
                                 @if ($karyawan->hasMorePages())
-                                    <a href="{{ $karyawan->nextPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-md hover:bg-gray-50">&gt;</a>
+                                    <a href="{{ $karyawan->nextPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-md hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">&gt;</a>
                                 @else
-                                    <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed">&gt;</span>
+                                    <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed dark:border-gray-600">&gt;</span>
                                 @endif
                             </div>
                         </div>
@@ -279,7 +279,7 @@
                         <!-- Desktop Pagination -->
                         <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
                             <div>
-                                <p class="text-sm text-gray-700">
+                                <p class="text-sm text-gray-700 dark:text-gray-300">
                                     Menampilkan
                                     <span class="font-medium">{{ $karyawan->firstItem() ?? 0 }}</span>
                                     sampai
@@ -293,35 +293,35 @@
                                 <nav class="flex items-center space-x-1" aria-label="Pagination">
                                     {{-- First Page --}}
                                     @if ($karyawan->currentPage() > 1)
-                                        <a href="{{ $karyawan->url(1) }}" class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-md hover:bg-gray-50">&lt;&lt;</a>
+                                        <a href="{{ $karyawan->url(1) }}" class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-md hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">&lt;&lt;</a>
                                     @else
-                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed">&lt;&lt;</span>
+                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed dark:border-gray-600">&lt;&lt;</span>
                                     @endif
 
                                     {{-- Previous Page --}}
                                     @if ($karyawan->onFirstPage())
-                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed">&lt;</span>
+                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed dark:border-gray-600">&lt;</span>
                                     @else
-                                        <a href="{{ $karyawan->previousPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-md hover:bg-gray-50">&lt;</a>
+                                        <a href="{{ $karyawan->previousPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-md hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">&lt;</a>
                                     @endif
 
                                     {{-- Current Page Info --}}
-                                    <span class="px-4 py-2 text-sm font-medium text-blue-600 border border-blue-300 rounded-md bg-blue-50">
+                                    <span class="px-4 py-2 text-sm font-medium text-blue-600 border border-blue-300 rounded-md bg-blue-50 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700">
                                         {{ $karyawan->currentPage() }} / {{ $karyawan->lastPage() }}
                                     </span>
 
                                     {{-- Next Page --}}
                                     @if ($karyawan->hasMorePages())
-                                        <a href="{{ $karyawan->nextPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-md hover:bg-gray-50">&gt;</a>
+                                        <a href="{{ $karyawan->nextPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-md hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">&gt;</a>
                                     @else
-                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed">&gt;</span>
+                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed dark:border-gray-600">&gt;</span>
                                     @endif
 
                                     {{-- Last Page --}}
                                     @if ($karyawan->currentPage() < $karyawan->lastPage())
-                                        <a href="{{ $karyawan->url($karyawan->lastPage()) }}" class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-md hover:bg-gray-50">&gt;&gt;</a>
+                                        <a href="{{ $karyawan->url($karyawan->lastPage()) }}" class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-md hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">&gt;&gt;</a>
                                     @else
-                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed">&gt;&gt;</span>
+                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 rounded-md cursor-not-allowed dark:border-gray-600">&gt;&gt;</span>
                                     @endif
                                 </nav>
                             </div>

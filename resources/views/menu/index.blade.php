@@ -244,11 +244,11 @@
 
                 <!-- Pagination -->
                 @if($menus->hasPages())
-                <div class="mt-6 bg-white rounded-lg shadow-sm border border-gray-200">
+                <div class="mt-6 bg-white rounded-lg shadow-sm border border-gray-200 dark:bg-gray-800 dark:border-gray-700">
                     <div class="px-6 py-4 flex items-center justify-between flex-wrap gap-3">
                         <!-- Mobile Pagination -->
                         <div class="flex-1 flex justify-between items-center sm:hidden flex-wrap gap-3">
-                            <div class="text-sm text-gray-700">
+                            <div class="text-sm text-gray-700 dark:text-gray-300">
                                 <span class="font-medium">{{ $menus->currentPage() }}</span>
                                 dari
                                 <span class="font-medium">{{ $menus->lastPage() }}</span>
@@ -256,15 +256,15 @@
                             </div>
                             <div class="flex space-x-1">
                                 @if ($menus->onFirstPage())
-                                    <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed rounded-md">&lt;</span>
+                                    <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed rounded-md dark:border-gray-600">&lt;</span>
                                 @else
-                                    <a href="{{ $menus->previousPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">&lt;</a>
+                                    <a href="{{ $menus->previousPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">&lt;</a>
                                 @endif
 
                                 @if ($menus->hasMorePages())
-                                    <a href="{{ $menus->nextPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">&gt;</a>
+                                    <a href="{{ $menus->nextPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">&gt;</a>
                                 @else
-                                    <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed rounded-md">&gt;</span>
+                                    <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed rounded-md dark:border-gray-600">&gt;</span>
                                 @endif
                             </div>
                         </div>
@@ -272,7 +272,7 @@
                         <!-- Desktop Pagination -->
                         <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
                             <div>
-                                <p class="text-sm text-gray-700">
+                                <p class="text-sm text-gray-700 dark:text-gray-300">
                                     Menampilkan
                                     <span class="font-medium">{{ $menus->firstItem() ?? 0 }}</span>
                                     sampai
@@ -286,35 +286,35 @@
                                 <nav class="flex items-center space-x-1" aria-label="Pagination">
                                     {{-- First Page --}}
                                     @if ($menus->currentPage() > 1)
-                                        <a href="{{ $menus->url(1) }}" class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">&lt;&lt;</a>
+                                        <a href="{{ $menus->url(1) }}" class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">&lt;&lt;</a>
                                     @else
-                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed rounded-md">&lt;&lt;</span>
+                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed rounded-md dark:border-gray-600">&lt;&lt;</span>
                                     @endif
 
                                     {{-- Previous Page --}}
                                     @if ($menus->onFirstPage())
-                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed rounded-md">&lt;</span>
+                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed rounded-md dark:border-gray-600">&lt;</span>
                                     @else
-                                        <a href="{{ $menus->previousPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">&lt;</a>
+                                        <a href="{{ $menus->previousPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">&lt;</a>
                                     @endif
 
                                     {{-- Current Page Info --}}
-                                    <span class="px-4 py-2 text-sm font-medium text-blue-600 bg-blue-50 border border-blue-300 rounded-md">
+                                    <span class="px-4 py-2 text-sm font-medium text-blue-600 bg-blue-50 border border-blue-300 rounded-md dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700">
                                         {{ $menus->currentPage() }} / {{ $menus->lastPage() }}
                                     </span>
 
                                     {{-- Next Page --}}
                                     @if ($menus->hasMorePages())
-                                        <a href="{{ $menus->nextPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">&gt;</a>
+                                        <a href="{{ $menus->nextPageUrl() }}" class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">&gt;</a>
                                     @else
-                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed rounded-md">&gt;</span>
+                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed rounded-md dark:border-gray-600">&gt;</span>
                                     @endif
 
                                     {{-- Last Page --}}
                                     @if ($menus->currentPage() < $menus->lastPage())
-                                        <a href="{{ $menus->url($menus->lastPage()) }}" class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">&gt;&gt;</a>
+                                        <a href="{{ $menus->url($menus->lastPage()) }}" class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">&gt;&gt;</a>
                                     @else
-                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed rounded-md">&gt;&gt;</span>
+                                        <span class="px-3 py-2 text-sm font-medium text-gray-400 bg-gray-100 border border-gray-300 cursor-not-allowed rounded-md dark:border-gray-600">&gt;&gt;</span>
                                     @endif
                                 </nav>
                             </div>
